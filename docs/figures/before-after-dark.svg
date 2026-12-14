@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Without a gateway, each team wires its own endpoints; with LiteLLM, every call goes through one governed gateway" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Without a gateway, each team wires its own endpoints; with LiteLLM, every call goes through one governed gateway" font-family="'Atkinson Hyperlegible Next', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif">
 <title>Without a gateway, each team wires its own endpoints; with LiteLLM, every call goes through one governed gateway</title>
-<rect width="1000" height="420" rx="14" fill="#0d1117"/>
-<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker><marker id="a-gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7b72"/></marker><marker id="a-tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bc8cff"/></marker><marker id="a-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#39c5bb"/></marker></defs>
-<rect x="20" y="20" width="470" height="380" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<text x="40" y="52" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start">Without a gateway</text>
-<rect x="510" y="20" width="470" height="380" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<text x="530" y="52" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start">With one governed gateway</text>
-<rect x="40" y="100" width="130" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="105" y="130" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">data science</text>
-<rect x="40" y="200" width="130" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="105" y="230" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">ops automation</text>
-<rect x="40" y="300" width="130" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="105" y="330" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">app dev</text>
-<rect x="320" y="80" width="150" height="48" rx="10" fill="#3b1214" stroke="#ff7b72" stroke-width="1.5"/>
-<text x="395" y="109" font-size="13" fill="#ff7b72" font-weight="600" text-anchor="middle">hosted model API</text>
-<rect x="320" y="160" width="150" height="48" rx="10" fill="#0f302c" stroke="#39c5bb" stroke-width="1.5"/>
-<text x="395" y="189" font-size="13" fill="#39c5bb" font-weight="600" text-anchor="middle">local model server</text>
-<rect x="320" y="240" width="150" height="48" rx="10" fill="#2a1d45" stroke="#bc8cff" stroke-width="1.5"/>
-<text x="395" y="269" font-size="13" fill="#bc8cff" font-weight="600" text-anchor="middle">ticket tool</text>
-<rect x="320" y="320" width="150" height="48" rx="10" fill="#2a1d45" stroke="#bc8cff" stroke-width="1.5"/>
-<text x="395" y="349" font-size="13" fill="#bc8cff" font-weight="600" text-anchor="middle">docs tool</text>
-<path d="M170,125 L318,104" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,125 L318,184" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,125 L318,344" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,225 L318,184" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,225 L318,264" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,225 L318,104" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,325 L318,104" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<path d="M170,325 L318,344" stroke="#8b949e" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
-<text x="40" y="388" font-size="13" fill="#ff7b72" font-weight="600" text-anchor="start">Own keys per team. No shared limits, filters or cost view.</text>
-<rect x="530" y="100" width="120" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="590" y="130" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">data science</text>
-<path d="M650,125 L678,125" stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
-<rect x="530" y="200" width="120" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="590" y="230" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">ops automation</text>
-<path d="M650,225 L678,225" stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
-<rect x="530" y="300" width="120" height="50" rx="10" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
-<text x="590" y="330" font-size="14" fill="#e6edf3" font-weight="600" text-anchor="middle">app dev</text>
-<path d="M650,325 L678,325" stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
-<rect x="680" y="80" width="130" height="270" rx="12" fill="#0b2a4a" stroke="#58a6ff" stroke-width="2"/>
-<text x="745.0" y="104" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="middle">LiteLLM</text>
-<text x="745.0" y="122" font-size="13" fill="#8b949e" font-weight="500" text-anchor="middle">gateway</text>
-<rect x="692" y="140" width="106" height="26" rx="13" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
-<text x="745.0" y="158" font-size="12" fill="#e6edf3" font-weight="600" text-anchor="middle">virtual keys</text>
-<rect x="692" y="174" width="106" height="26" rx="13" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
-<text x="745.0" y="192" font-size="12" fill="#e6edf3" font-weight="600" text-anchor="middle">budgets, limits</text>
-<rect x="692" y="208" width="106" height="26" rx="13" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
-<text x="745.0" y="226" font-size="12" fill="#e6edf3" font-weight="600" text-anchor="middle">guardrails</text>
-<rect x="692" y="242" width="106" height="26" rx="13" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
-<text x="745.0" y="260" font-size="12" fill="#e6edf3" font-weight="600" text-anchor="middle">tool grants</text>
-<rect x="692" y="276" width="106" height="26" rx="13" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
-<text x="745.0" y="294" font-size="12" fill="#e6edf3" font-weight="600" text-anchor="middle">cost per call</text>
-<rect x="850" y="120" width="120" height="56" rx="10" fill="#0f302c" stroke="#39c5bb" stroke-width="1.5"/>
-<text x="910" y="153" font-size="13" fill="#39c5bb" font-weight="600" text-anchor="middle">local models</text>
-<path d="M810,148 L848,148" stroke="#39c5bb" stroke-width="2" fill="none" marker-end="url(#a-model)"/>
-<rect x="850" y="240" width="120" height="56" rx="10" fill="#2a1d45" stroke="#bc8cff" stroke-width="1.5"/>
-<text x="910" y="273" font-size="13" fill="#bc8cff" font-weight="600" text-anchor="middle">tool servers</text>
-<path d="M810,268 L848,268" stroke="#bc8cff" stroke-width="2" fill="none" marker-end="url(#a-tool)"/>
-<text x="530" y="388" font-size="13" fill="#3fb950" font-weight="600" text-anchor="start">One URL, one rule set, every call checked and priced.</text>
+<rect width="1000" height="420" rx="14" fill="#13191A"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9FBABC"/></marker><marker id="a-gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82D1FD"/></marker><marker id="a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C97564"/></marker><marker id="a-tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#948ED8"/></marker><marker id="a-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#61E0D0"/></marker></defs>
+<rect x="20" y="20" width="470" height="380" rx="12" fill="#1E2526" stroke="#333C3E" stroke-width="1.5"/>
+<text x="40" y="52" font-size="17" fill="#DCEBEB" font-weight="700" text-anchor="start">Without a gateway</text>
+<rect x="510" y="20" width="470" height="380" rx="12" fill="#1E2526" stroke="#333C3E" stroke-width="1.5"/>
+<text x="530" y="52" font-size="17" fill="#DCEBEB" font-weight="700" text-anchor="start">With one governed gateway</text>
+<rect x="40" y="100" width="130" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="105" y="130" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">data science</text>
+<rect x="40" y="200" width="130" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="105" y="230" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">ops automation</text>
+<rect x="40" y="300" width="130" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="105" y="330" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">app dev</text>
+<rect x="320" y="80" width="150" height="48" rx="10" fill="#C97564" fill-opacity="0.16" stroke="#C97564" stroke-width="1.5"/>
+<text x="395" y="109" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">hosted model API</text>
+<rect x="320" y="160" width="150" height="48" rx="10" fill="#61E0D0" fill-opacity="0.16" stroke="#61E0D0" stroke-width="1.5"/>
+<text x="395" y="189" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">local model server</text>
+<rect x="320" y="240" width="150" height="48" rx="10" fill="#948ED8" fill-opacity="0.16" stroke="#948ED8" stroke-width="1.5"/>
+<text x="395" y="269" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">ticket tool</text>
+<rect x="320" y="320" width="150" height="48" rx="10" fill="#948ED8" fill-opacity="0.16" stroke="#948ED8" stroke-width="1.5"/>
+<text x="395" y="349" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">docs tool</text>
+<path d="M170,125 L318,104" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,125 L318,184" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,125 L318,344" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,225 L318,184" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,225 L318,264" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,225 L318,104" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,325 L318,104" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<path d="M170,325 L318,344" stroke="#9FBABC" stroke-width="1.2" fill="none" marker-end="url(#a-ink)"/>
+<text x="40" y="388" font-size="13" fill="#C97564" font-weight="600" text-anchor="start">Own keys per team. No shared limits, filters or cost view.</text>
+<rect x="530" y="100" width="120" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="590" y="130" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">data science</text>
+<path d="M650,125 L678,125" stroke="#82D1FD" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
+<rect x="530" y="200" width="120" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="590" y="230" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">ops automation</text>
+<path d="M650,225 L678,225" stroke="#82D1FD" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
+<rect x="530" y="300" width="120" height="50" rx="10" fill="#181F20" stroke="#333C3E" stroke-width="1.5"/>
+<text x="590" y="330" font-size="14" fill="#DCEBEB" font-weight="600" text-anchor="middle">app dev</text>
+<path d="M650,325 L678,325" stroke="#82D1FD" stroke-width="2" fill="none" marker-end="url(#a-gate)"/>
+<rect x="680" y="80" width="130" height="270" rx="12" fill="#82D1FD" fill-opacity="0.16" stroke="#82D1FD" stroke-width="2"/>
+<text x="745.0" y="104" font-size="16" fill="#DCEBEB" font-weight="700" text-anchor="middle">LiteLLM</text>
+<text x="745.0" y="122" font-size="13" fill="#9FBABC" font-weight="500" text-anchor="middle">gateway</text>
+<rect x="692" y="140" width="106" height="26" rx="13" fill="#1E2526" stroke="#82D1FD" stroke-width="1"/>
+<text x="745.0" y="158" font-size="12" fill="#DCEBEB" font-weight="600" text-anchor="middle">virtual keys</text>
+<rect x="692" y="174" width="106" height="26" rx="13" fill="#1E2526" stroke="#82D1FD" stroke-width="1"/>
+<text x="745.0" y="192" font-size="12" fill="#DCEBEB" font-weight="600" text-anchor="middle">budgets, limits</text>
+<rect x="692" y="208" width="106" height="26" rx="13" fill="#1E2526" stroke="#82D1FD" stroke-width="1"/>
+<text x="745.0" y="226" font-size="12" fill="#DCEBEB" font-weight="600" text-anchor="middle">guardrails</text>
+<rect x="692" y="242" width="106" height="26" rx="13" fill="#1E2526" stroke="#82D1FD" stroke-width="1"/>
+<text x="745.0" y="260" font-size="12" fill="#DCEBEB" font-weight="600" text-anchor="middle">tool grants</text>
+<rect x="692" y="276" width="106" height="26" rx="13" fill="#1E2526" stroke="#82D1FD" stroke-width="1"/>
+<text x="745.0" y="294" font-size="12" fill="#DCEBEB" font-weight="600" text-anchor="middle">cost per call</text>
+<rect x="850" y="120" width="120" height="56" rx="10" fill="#61E0D0" fill-opacity="0.16" stroke="#61E0D0" stroke-width="1.5"/>
+<text x="910" y="153" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">local models</text>
+<path d="M810,148 L848,148" stroke="#61E0D0" stroke-width="2" fill="none" marker-end="url(#a-model)"/>
+<rect x="850" y="240" width="120" height="56" rx="10" fill="#948ED8" fill-opacity="0.16" stroke="#948ED8" stroke-width="1.5"/>
+<text x="910" y="273" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">tool servers</text>
+<path d="M810,268 L848,268" stroke="#948ED8" stroke-width="2" fill="none" marker-end="url(#a-tool)"/>
+<text x="530" y="388" font-size="13" fill="#3CA087" font-weight="600" text-anchor="start">One URL, one rule set, every call checked and priced.</text>
 </svg>

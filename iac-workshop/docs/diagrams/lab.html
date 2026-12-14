@@ -5040,6 +5040,110 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       svg [data-node-id], svg [data-edge-from], svg [data-detail], svg [data-detail-anchor], svg [data-legend-hit], svg { transition: none !important; }
     }
   </style>
+<style id="quoin-skin">
+    /* quoin-skin: semantic tokens over Archify preset 'classic' */
+    html[data-preset="classic"][data-theme="light"], svg[data-preset="classic"][data-theme="light"] {
+      --bg: #EFF2F0;
+      --grid: #DCE1DD;
+      --panel: #F8F9F8;
+      --panel-border: #CDD3CF;
+      --lane-fill: rgba(226, 232, 229, 0.55);
+      --lane-stroke: #CDD3CF;
+      --text: #152428;
+      --text-muted: #466065;
+      --text-dim: rgba(70, 96, 101, 0.70);
+      --text-faint: #466065;
+      --mask: #EFF2F0;
+      --arrow: #466065;
+      --arrow-emphasis: #015353;
+      --toolbar-bg: rgba(248, 249, 248, 0.92);
+      --toolbar-border: #CDD3CF;
+      --toolbar-text: #152428;
+      --toolbar-hover: #F8F9F8;
+      --toolbar-menu-bg: #F8F9F8;
+      --frontend-fill: rgba(23, 76, 109, 0.10);
+      --frontend-stroke: #174C6D;
+      --backend-fill: rgba(78, 109, 68, 0.10);
+      --backend-stroke: #4E6D44;
+      --database-fill: rgba(91, 100, 111, 0.10);
+      --database-stroke: #5B646F;
+      --cloud-fill: rgba(133, 94, 5, 0.10);
+      --cloud-stroke: #855E05;
+      --security-fill: rgba(134, 39, 27, 0.10);
+      --security-stroke: #86271B;
+      --messagebus-fill: rgba(1, 83, 83, 0.10);
+      --messagebus-stroke: #015353;
+      --external-fill: rgba(116, 135, 139, 0.10);
+      --external-stroke: #74878B;
+    }
+    html[data-preset="signal-flow"][data-theme="light"] body {
+      background-image: radial-gradient(circle at 18% -8%, rgba(23, 76, 109, 0.10), transparent 34rem), radial-gradient(circle at 92% 18%, rgba(91, 100, 111, 0.10), transparent 30rem);
+    }
+    html[data-preset="classic"][data-theme="dark"], svg[data-preset="classic"][data-theme="dark"] {
+      --bg: #13191A;
+      --grid: #333C3E;
+      --panel: #1E2526;
+      --panel-border: #333C3E;
+      --lane-fill: rgba(24, 31, 32, 0.55);
+      --lane-stroke: #333C3E;
+      --text: #DCEBEB;
+      --text-muted: #9FBABC;
+      --text-dim: rgba(159, 186, 188, 0.70);
+      --text-faint: #9FBABC;
+      --mask: #13191A;
+      --arrow: #9FBABC;
+      --arrow-emphasis: #61E0D0;
+      --toolbar-bg: rgba(30, 37, 38, 0.92);
+      --toolbar-border: #333C3E;
+      --toolbar-text: #DCEBEB;
+      --toolbar-hover: #1E2526;
+      --toolbar-menu-bg: #1E2526;
+      --frontend-fill: rgba(130, 209, 253, 0.16);
+      --frontend-stroke: #82D1FD;
+      --backend-fill: rgba(144, 225, 161, 0.16);
+      --backend-stroke: #90E1A1;
+      --database-fill: rgba(154, 164, 190, 0.16);
+      --database-stroke: #9AA4BE;
+      --cloud-fill: rgba(240, 191, 85, 0.16);
+      --cloud-stroke: #F0BF55;
+      --security-fill: rgba(201, 117, 100, 0.16);
+      --security-stroke: #C97564;
+      --messagebus-fill: rgba(97, 224, 208, 0.16);
+      --messagebus-stroke: #61E0D0;
+      --external-fill: rgba(110, 130, 131, 0.16);
+      --external-stroke: #6E8283;
+    }
+    html[data-preset="signal-flow"][data-theme="dark"] body {
+      background-image: radial-gradient(circle at 18% -8%, rgba(130, 209, 253, 0.10), transparent 34rem), radial-gradient(circle at 92% 18%, rgba(154, 164, 190, 0.10), transparent 30rem);
+    }
+    html[data-preset="signal-flow"][data-theme="light"] .diagram-container, html[data-preset="signal-flow"][data-theme="light"] .card {
+      background: var(--panel);
+    }
+    html[data-preset="signal-flow"][data-theme="light"] .header-row::after {
+      box-shadow: 0 0 20px rgba(23, 76, 109, 0.12);
+    }
+    html[data-preset="signal-flow"][data-theme="dark"] .diagram-container, html[data-preset="signal-flow"][data-theme="dark"] .card {
+      background: var(--panel);
+    }
+    html[data-preset="signal-flow"][data-theme="dark"] .header-row::after {
+      box-shadow: 0 0 20px rgba(130, 209, 253, 0.12);
+    }
+    html[data-preset="classic"][data-theme="light"] {
+      --canvas-dot: #DCE1DD;
+    }
+    html[data-preset="classic"][data-theme="light"] .diagram-container > svg [data-node-id] > rect:not(.c-mask) {
+      --ambient-node-base-filter: drop-shadow(0 1px 1px rgba(21, 36, 40, 0.05)) drop-shadow(0 6px 12px rgba(21, 36, 40, 0.06));
+    }
+    html[data-preset="classic"][data-theme="dark"] {
+      --canvas-dot: rgba(159, 186, 188, 0.16);
+    }
+    html[data-preset="classic"][data-theme="dark"] .diagram-container > svg .c-lane-rule {
+      stroke: rgba(159, 186, 188, 0.16);
+    }
+    html[data-preset="blueprint"] body {
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    }
+</style>
 </head>
 <body>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, and export.

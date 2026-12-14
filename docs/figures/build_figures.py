@@ -2,6 +2,8 @@
 """Build the README figures as light and dark SVGs.
 
 Run: python3 docs/figures/build_figures.py
+Colours and fonts are Quoin v3 tokens in quoin_tokens.json; refresh them with
+  python3 docs/figures/build_figures.py --sync <path to quoin/dist/quoin_tokens.py>
 Writes docs/figures/<name>-light.svg and <name>-dark.svg. The facts come from
 iac-workshop/scripts/seed.py (teams), iac-workshop/scripts/steps.py (steps) and a
 gate log in iac-workshop/results/ (checks).
@@ -11,19 +13,45 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+TOKENS_JSON = HERE / "quoin_tokens.json"   # Quoin v3 colour and type tokens, copied verbatim by --sync
+ROLES = ("paper", "card", "tint", "rule", "ink", "ink2", "accent", "ai", "m1", "m2", "risk", "font-sans-web", "font-mono")
+WASH = {"light": 0.10, "dark": 0.16}         # fill-opacity of a pigment wash over the card
 
-THEMES = {
-    "light": dict(bg="#f6f7f9", card="#ffffff", ink="#1b1f24", ink2="#57606a", rule="#d0d7de",
-                  gate="#e3f2ff", gateline="#1f6feb", ok="#1a7f37", okbg="#dafbe1", bad="#cf222e",
-                  badbg="#ffebe9", tool="#8250df", toolbg="#f3ebff", model="#0a7c6b", modelbg="#dcf5ef",
-                  warn="#9a6700", warnbg="#fff8c5", chip="#eef1f4"),
-    "dark": dict(bg="#0d1117", card="#161b22", ink="#e6edf3", ink2="#8b949e", rule="#30363d",
-                 gate="#0b2a4a", gateline="#58a6ff", ok="#3fb950", okbg="#12301c", bad="#ff7b72",
-                 badbg="#3b1214", tool="#bc8cff", toolbg="#2a1d45", model="#39c5bb", modelbg="#0f302c",
-                 warn="#d29922", warnbg="#3a2c08", chip="#21262d"),
-}
+
+def load_themes():
+    import json
+    tok = json.loads(TOKENS_JSON.read_text())
+    themes = {}
+    for name in ("light", "dark"):
+        q = tok[name]
+        w = WASH[name]
+        themes[name] = dict(
+            bg=q["paper"], card=q["card"], chip=q["tint"], rule=q["rule"], ink=q["ink"], ink2=q["ink2"],
+            gateline=q["ai"], gate=f'{q["ai"]}@{w}', model=q["accent"], modelbg=f'{q["accent"]}@{w}',
+            tool=q["m2"], toolbg=f'{q["m2"]}@{w}', bad=q["risk"], badbg=f'{q["risk"]}@{w}',
+            ok=q["m1"], okbg=f'{q["m1"]}@{w}')
+    q = lambda s: s.replace('"', "'")   # the stacks go inside a double-quoted SVG attribute
+    return themes, q(tok["light"]["font-sans-web"]), q(tok["light"]["font-mono"]), tok["stamp"]
+
+
+def sync(src):
+    """Copy the needed roles from Quoin's generated quoin_tokens.py (no hand-picked values)."""
+    import json, runpy
+    m = runpy.run_path(src)
+    out = {"stamp": f'Quoin v3 tokens {m["VERSION"]}, release {m["RELEASE"]}', "light": {r: m["LIGHT"][r] for r in ROLES}, "dark": {r: m["DARK"][r] for r in ROLES}}
+    TOKENS_JSON.write_text(json.dumps(out, indent=1) + "\n")
+    print("synced", TOKENS_JSON.name, "from", m["STAMP"])
+
+
+THEMES, FONT, MONO, STAMP = load_themes() if TOKENS_JSON.exists() else ({}, "", "", "")
+
+
+def paint(fill):
+    """'#hex@0.1' -> fill="#hex" fill-opacity="0.1"; '#hex' -> fill="#hex"."""
+    if "@" in fill:
+        c, o = fill.split("@")
+        return f'fill="{c}" fill-opacity="{o}"'
+    return f'fill="{fill}"'
 
 
 def esc(s):
@@ -44,7 +72,8 @@ def text(x, y, s, size=14, fill="#000", weight=400, anchor="start", mono=False):
 
 def box(x, y, w, h, fill, stroke, r=10, sw=1.5, dash=None):
     d = f' stroke-dasharray="{dash}"' if dash else ""
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>'
+    s = f' stroke="{stroke}" stroke-width="{sw}"' if sw else ""
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" {paint(fill)}{s}{d}/>'
 
 
 def arrow_defs(t):
@@ -61,9 +90,10 @@ def line(x1, y1, x2, y2, col, marker=None, dash=None, sw=1.6):
     return f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{col}" stroke-width="{sw}" fill="none"{m}{d}/>'
 
 
-def chip(x, y, s, fg, bg, size=12, mono=False, pad=8):
+def chip(x, y, s, fg, bg, size=12, mono=False, pad=8, stroke=None):
+    """A pill: a pigment wash with a pigment outline; the label stays ink so it keeps 4.5:1 in both themes."""
     w = int(len(s) * size * (0.62 if mono else 0.56)) + 2 * pad
-    return box(x, y, w, size + 10, bg, bg, r=(size + 10) / 2, sw=0) + text(x + pad, y + size + 2, s, size, fg, 500, mono=mono), w
+    return box(x, y, w, size + 10, bg, stroke or bg, r=(size + 10) / 2, sw=1 if stroke else 0) + text(x + pad, y + size + 2, s, size, fg, 500, mono=mono), w
 
 
 TEAMS = ["data science", "ops automation", "app dev"]
@@ -86,7 +116,7 @@ def before_after(t):
         b.append(text(105, ty[i] + 30, name, 14, t["ink"], 600, "middle"))
     for j, (name, bg, fg) in enumerate(ends):
         b.append(box(320, ey[j], 150, 48, bg, fg))
-        b.append(text(395, ey[j] + 29, name, 13, fg, 600, "middle"))
+        b.append(text(395, ey[j] + 29, name, 13, t["ink"], 600, "middle"))
     links = [(0, 0), (0, 1), (0, 3), (1, 1), (1, 2), (1, 0), (2, 0), (2, 3)]
     for i, j in links:
         b.append(line(170, ty[i] + 25, 318, ey[j] + 24, t["ink2"], "a-ink", sw=1.2))
@@ -107,7 +137,7 @@ def before_after(t):
     right = [("local models", t["modelbg"], t["model"], 120), ("tool servers", t["toolbg"], t["tool"], 240)]
     for name, bg, fg, y in right:
         b.append(box(850, y, 120, 56, bg, fg))
-        b.append(text(910, y + 33, name, 13, fg, 600, "middle"))
+        b.append(text(910, y + 33, name, 13, t["ink"], 600, "middle"))
         b.append(line(gx + gw, y + 28, 848, y + 28, fg, "a-model" if fg == t["model"] else "a-tool", sw=2))
     b.append(text(530, 388, "One URL, one rule set, every call checked and priced.", 13, t["ok"], 600))
     return svg(W, H, "\n".join(b), t, "Without a gateway, each team wires its own endpoints; with LiteLLM, every call goes through one governed gateway")
@@ -134,7 +164,7 @@ def teams(t):
         for m in models:
             if cx + len(m) * 7.5 + 16 > x + cw - 10:
                 cx, cy = x + 20, cy + 28
-            s, w = chip(cx, cy, m, t["model"], t["modelbg"], 12, mono=True)
+            s, w = chip(cx, cy, m, t["ink"], t["modelbg"], 12, mono=True, stroke=t["model"])
             b.append(s)
             cx += w + 6
         y0 = 176
@@ -145,7 +175,7 @@ def teams(t):
         b.append(text(x + 20, y0 + 62, "MCP tools", 12, t["ink2"], 600))
         cx = x + 20
         for tool in tools:
-            s, w = chip(cx, y0 + 70, tool, t["tool"], t["toolbg"], 12, mono=True)
+            s, w = chip(cx, y0 + 70, tool, t["ink"], t["toolbg"], 12, mono=True, stroke=t["tool"])
             b.append(s)
             cx += w + 6
     return svg(W, H, "\n".join(b), t, "Three teams with different models, budgets, rate limits and tools, all set by scripts/seed.py")
@@ -226,6 +256,10 @@ def steps_fig(t):
 
 
 def main():
+    import sys
+    if len(sys.argv) > 2 and sys.argv[1] == "--sync":
+        sync(sys.argv[2])
+        return
     logs = sorted((ROOT / "iac-workshop" / "results").glob("2026-12-14/gates-*.log"))
     for theme, t in THEMES.items():
         for name, content in (("before-after", before_after(t)), ("teams", teams(t)),

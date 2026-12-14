@@ -1,0 +1,33 @@
+{
+ "stamp": "Quoin v3 tokens 3.0.0, release v2026.12.05",
+ "light": {
+  "paper": "#EFF2F0",
+  "card": "#F8F9F8",
+  "tint": "#E2E8E5",
+  "rule": "#CDD3CF",
+  "ink": "#152428",
+  "ink2": "#466065",
+  "accent": "#015353",
+  "ai": "#174C6D",
+  "m1": "#055746",
+  "m2": "#6D49A1",
+  "risk": "#86271B",
+  "font-sans-web": "\"Atkinson Hyperlegible Next\", \"Avenir Next\", \"Helvetica Neue\", system-ui, sans-serif",
+  "font-mono": "\"IBM Plex Mono\", \"JetBrains Mono\", Menlo, monospace"
+ },
+ "dark": {
+  "paper": "#13191A",
+  "card": "#1E2526",
+  "tint": "#181F20",
+  "rule": "#333C3E",
+  "ink": "#DCEBEB",
+  "ink2": "#9FBABC",
+  "accent": "#61E0D0",
+  "ai": "#82D1FD",
+  "m1": "#3CA087",
+  "m2": "#948ED8",
+  "risk": "#C97564",
+  "font-sans-web": "\"Atkinson Hyperlegible Next\", \"Avenir Next\", \"Helvetica Neue\", system-ui, sans-serif",
+  "font-mono": "\"IBM Plex Mono\", \"JetBrains Mono\", Menlo, monospace"
+ }
+}
