@@ -30,7 +30,8 @@ def load_themes():
             bg=q["paper"], card=q["card"], chip=q["tint"], rule=q["rule"], ink=q["ink"], ink2=q["ink2"],
             gateline=q["ai"], gate=f'{q["ai"]}@{w}', model=q["accent"], modelbg=f'{q["accent"]}@{w}',
             tool=q["m2"], toolbg=f'{q["m2"]}@{w}', bad=q["risk"], badbg=f'{q["risk"]}@{w}',
-            ok=q["m1"], okbg=f'{q["m1"]}@{w}')
+            ok=q["m1"], okbg=f'{q["m1"]}@{w}',
+            solid_ok=(name == "light"))   # light m1 is a deep green: a pass reads greener as a solid box
     q = lambda s: s.replace('"', "'")   # the stacks go inside a double-quoted SVG attribute
     return themes, q(tok["light"]["font-sans-web"]), q(tok["light"]["font-mono"]), tok["stamp"]
 
@@ -213,10 +214,13 @@ def checks(t, log):
         b.append(text(90, y + 26, name, 15, t["ink"], 600))
         for k, r in enumerate(res):
             ok = r == "PASS"
-            # A pass is a green tick in a green outline on the plain card: a green wash under green text
-            # falls below 4.5:1 in the dark theme, so the box stays card.
-            b.append(box(250 + k * 40, y + 6, 30, 30, t["card"] if ok else t["badbg"], t["ok"] if ok else t["bad"], r=6, sw=1.5))
-            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, t["ok"] if ok else t["ink"], 700, "middle"))
+            # Dark: a green tick in a green outline on the plain card (a green wash under green text falls
+            # below 4.5:1). Light: a solid m1 box with a card-colored tick, since light m1 is nearly black as a line.
+            solid = ok and t["solid_ok"]
+            fill = t["ok"] if solid else t["card"] if ok else t["badbg"]
+            glyph = t["card"] if solid else t["ok"] if ok else t["ink"]
+            b.append(box(250 + k * 40, y + 6, 30, 30, fill, t["ok"] if ok else t["bad"], r=6, sw=1.5))
+            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, glyph, 700, "middle"))
         b.append(text(250 + 6 * 40 + 20, y + 26, what, 13, t["ink2"], 500))
     return svg(W, H, "\n".join(b), t, f"{passed} of {total} checks pass on a fresh clone")
 
