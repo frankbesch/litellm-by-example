@@ -1,0 +1,11 @@
+PASS  WSL2 Linux detected
+PASS  line endings are LF
+PASS  make found
+PASS  curl found
+PASS  jq found
+PASS  openssl found
+PASS  python3 3.12.3
+FIX   Docker engine not reachable (DOCKER_HOST=unset). Start Docker Desktop or Colima, or set DOCKER_HOST.
+
+NOT READY: fix the lines marked FIX, then run make check again
+make: *** [Makefile:17: check] Error 1

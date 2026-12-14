@@ -1,0 +1,19 @@
+PASS  G1  team machine -> model server directly is refused  URLError
+PASS  G1  team machine -> gateway answers  HTTP 200, 1.3s
+PASS  G1  call without a key is refused  HTTP 401
+PASS  G2  app-dev key on a model its team may not use is refused  HTTP 403: The requested model 'acme-reasoning' is not available for this API key, or the model name is invalid. Check th
+PASS  G2  data-science key on the same model is allowed  HTTP 200, 0.6s
+PASS  G2  app-dev burst over 3 requests/min gets 429  codes [200, 200, 200, 429, 429]
+PASS  G3  ops key sees ticket and status tools  ['acme_status-system_status', 'acme_tickets-get_ticket', 'acme_tickets-list_open_tickets', 'acme_docs-search_docs']
+PASS  G3  app-dev key sees docs only  ['acme_docs-search_docs']
+PASS  G3  app-dev key on the ticket server is refused  MCPError
+PASS  G3  ops key tool call runs through the gateway  
+PASS  G4  prompt with an SSN is blocked before the model  HTTP 400: Content blocked: us_ssn pattern detected
+PASS  G4  prompt with a card number is blocked  HTTP 400
+PASS  G4  email passes but is masked before the model  HTTP 200: "I'm unable to perform actions such as sending emails. I can only provi"
+FAIL  G4  prompt-injection attempt is blocked  HTTP 200
+PASS  G4  tool call carrying an SSN is blocked  ToolError
+FAIL  G5  key over its budget is refused  first HTTP 200, second HTTP 422: Budget has been exceeded! Key=budget-demo-key (sk-...SFFw) Current cost: 2e-05, Max budget: 2e-05
+FAIL  G5  spend is recorded against the data-science key  spend $0.00000000
+
+14 of 17 checks passed

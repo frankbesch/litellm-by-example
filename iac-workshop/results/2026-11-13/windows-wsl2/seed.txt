@@ -1,0 +1,5 @@
+python3 scripts/seed.py
+team data-science created: models=['roic-reasoning', 'roic-fast', 'roic-embed', 'roic-fast-openai'] budget=$5.0/30d rpm=60 tools=['roic_docs']
+team ops-automation created: models=['roic-reasoning', 'roic-fast'] budget=$2.0/30d rpm=30 tools=['roic_docs', 'roic_tickets', 'roic_status']
+team app-dev created: models=['roic-fast', 'roic-embed'] budget=$1.0/30d rpm=3 tools=['roic_docs']
+keys written to clients/keys.env (values not shown)

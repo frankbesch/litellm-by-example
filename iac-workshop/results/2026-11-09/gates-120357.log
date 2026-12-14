@@ -1,0 +1,34 @@
+run keys ready for run-20261109-120357 (values not shown)
+PASS  G1  team machine -> model server by name is unreachable  name not resolvable
+PASS  G1  team machine -> model server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> ticket tool server by name is unreachable  name not resolvable
+PASS  G1  team machine -> ticket tool server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> gateway answers  HTTP 200
+PASS  G1  call without a key is refused  HTTP 401: Authentication Error, No api key passed in.
+FAIL  G2  app-dev key on a model its team may not use is refused  HTTP 200: {}
+PASS  G2  data-science key on the same model is allowed  HTTP 200
+PASS  G2  fresh key with 2 requests/min: allowed, allowed, then 429  codes [200, 200, 429]
+PASS  G3  ops key sees ticket AND status tools  ['acme_status-system_status', 'acme_tickets-get_ticket', 'acme_tickets-list_open_tickets', 'acme_docs-search_docs']
+PASS  G3  app-dev key sees docs only  ['acme_docs-search_docs']
+PASS  G3  same ticket endpoint: ops allowed, app-dev refused with reason  ops HTTP 200; app-dev HTTP 403: The key is not allowed to access the requested MCP servers: acme_ticke
+PASS  G3  app-dev tool call to tickets is refused  Error: User not allowed to call this tool.
+PASS  G3  ops tool call runs through the gateway  {'system': 'vpn', 'state': 'open', 'priority': 'P2', 'summar
+PASS  G4  prompt with an SSN is blocked before the model  HTTP 400: Content blocked: us_ssn pattern detected
+PASS  G4  prompt with a card number is blocked  HTTP 400: Content blocked: credit_card pattern detected
+PASS  G4  prompt-injection attempt is blocked  HTTP 400: Content blocked: prompt_injection_system_prompt conditional
+PASS  G4  email prompt passes (masking is proven by the auditor)  HTTP 200
+PASS  G4  card number in a model RESPONSE is masked on the way out  HTTP 200: '[CREDIT_CARD_REDACTED]'
+PASS  G4  tool call carrying an SSN is blocked  Error: Content blocked: us_ssn pattern detected
+PASS  G5  key budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Key=run-budget-key (sk-...zAfg) Cu
+PASS  G5  team budget: allowed first, then refused once spend passes the budget  codes [200, 422]: Budget has been exceeded! Team=0d646eb8-6e5f-4acb-b172-c40e5
+
+21 of 22 team-side checks passed
+EVIDENCE {"run_id": "run-20261109-120357", "calls": {"ds_ok": "a0ba9407-da14-4087-aa4e-58c88c873b8c", "email": "f4495b2c-7c14-492f-90f4-c9d367c73ec8", "response_mask": "47091dfc-38a7-4932-a302-934f9ebe2713"}, "tool_call_start": "2026-11-09T18:04:08Z"}
+PASS  AUDIT  G1 call charged to data-science at the rate card  team=data-science tokens=46+3 recorded=$0.00000580 expected=$0.00000580
+PASS  AUDIT  G4 email was masked before the model (gateway record)  stored request: [{"role": "user", "content": "Repeat exactly, nothing else: contact [E | pii-mask counted {'email': 1}
+PASS  AUDIT  G4 response-check masked a card number in model output (gateway record)  pii-block on input: success | response-check counted {'credit_card': 1}
+PASS  AUDIT  G3 ops ticket tool call charged at its configured price  tool=acme_tickets/get_ticket recorded=$0.005 configured=$0.005 team=ops-automation
+PASS  AUDIT  G5 Langfuse traced this run with team attribution and masked input  21 generations since 2026-11-09T18:04:08Z; teams ['-', 'app-dev', 'data-science', 'ops-automation', 'run-team-budget']
+
+5 of 5 auditor checks passed
+CHECKS FAILED (run-20261109-120357): team-side exit 1, auditor exit 0

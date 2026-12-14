@@ -1,0 +1,16 @@
+python3 scripts/doctor.py
+make doctor, 2026-11-13 16:42 UTC
+
+OK    Docker engine: 6 CPUs, 16 GB memory (full mode)
+OK    Docker's own disk: 934 GB free
+OK    all 13 containers running
+OK    gateway ready, database answering
+OK    Langfuse health: HTTP 200
+OK    3 models present
+OK    3 team keys accepted
+OK    a model answers through the gateway
+OK    .env private to you and git-ignored
+OK    MCP tool servers registered: 3 of 3
+
+HEALTHY: nothing to fix. Prove the controls with make test.
+Report saved: results/doctor/doctor-20261113-164239.txt (keys and secrets masked)

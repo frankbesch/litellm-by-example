@@ -1,0 +1,4 @@
+NAME                       ID              SIZE      MODIFIED               
+qwen3:4b-instruct          0edcdef34593    2.5 GB    Less than a second ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    29 seconds ago            
+granite3.3:2b              07bd1f170855    1.5 GB    33 seconds ago            

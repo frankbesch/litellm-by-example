@@ -1,0 +1,33 @@
+- 11:21 pass-mark fix after run 1: G5 budget refusal returns HTTP 422 'Budget has been exceeded' (marks had 400/429); G5 spend check now waits for the batched spend write; G4 injection adds category prompt_injection_system_prompt.
+- 11:16 model swap: `qwen3:4b` is the thinking variant; with think off (Ollama `think:false`, LiteLLM `reasoning_effort`) it still reasoned in the reply and used the agent's token budget without calling a tool. Replaced with `qwen3:4b-instruct` (Qwen3-4B-Instruct-2507, Apache 2.0). The ops agent then made one tool call and answered in 19 s. `model-pull.log` predates the swap.
+- 11:12 speed check (first call includes model load): acme-fast 100-token reply 10.8 s; qwen3:4b 19.6 s. Under 20 s, so Ollama stays in a container on CPU.
+- Run 1 (gates-1120.log): 14 of 17. Run 2 after the fixes above (gates-1121.log): 17 of 17, plus Langfuse trace check from the host.
+- 12:00 F1-F8 evidence fixes (after a fresh-context Codex review):
+  - Gates now exit nonzero on any failure.
+  - Team-side checks assert the status code and the gateway's stated reason.
+  - A host-side auditor (`scripts/verify.py`) proves charges, masking, response masking, tool price and Langfuse from the gateway's own records.
+  - Each run mints fresh demo keys, so limits show allowed then refused.
+  - Seeding is idempotent.
+  - Image digests are pinned; `versions.txt` is recorded.
+- 12:01 clean rebuild (`make reset && make up && make seed && make test`): 22/22 team + 5/5 audit. A second run after reseeding gave the same result.
+- 12:03 deliberate break (app-dev granted roic-reasoning): `make test` exit 2. It failed exactly "G2 app-dev key on a model its team may not use is refused" (gates-120357.log). Restored with `make seed`.
+- Budget finding: enforcement can lag a call while spend is written; the team-budget run went 200, 200, 422. The gate retries for up to ~30 s and records the sequence.
+- 12:05 customer renamed Acme -> Roic (Frank). Logs before 12:05 use the old names `acme-*`. Clean rebuild, then 22/22 + 5/5 (gates-120533.log). Showback reconcile: 29/29 rows match the rate card.
+- 12:10 Codex re-review results: 8 of 13 earlier findings CLOSED, 3 PARTLY CLOSED, 2 OPEN (the deck and lab guide, and the learning log; both are next), plus 4 new problems. Fixed:
+  - Showback reconcile exits 2 on NO ROWS or INCOMPLETE, 1 on MISMATCH.
+  - Showback groups by team ID; deleted demo teams are labelled.
+  - Key deletion ignores only HTTP 404; any other failure stops the seed.
+  - The rate demo is now a throwaway TEAM at 2 requests/min, and the auditor asserts app-dev's own profile (3 requests/min, models).
+  - Tool calls carry the run tag (`x-litellm-tags`), and the auditor finds the tool row by run ID.
+  - The Langfuse check needs one trace that meets every condition.
+  - Startup readiness makes a real tool call through the gateway (`scripts/mcp_smoke.py`).
+  - Run: 22/22 team + 6/6 audit (gates-121053.log); reconcile 29/29.
+- 13:58 Open WebUI v0.12.3-slim added (optional profile `webui`, edge network, app-dev key only). Verified:
+  - Signed in as dev@roic.example, model list = roic-fast, roic-embed.
+  - SSN prompt blocked with the gateway's reason.
+  - Spend rows carry team app-dev and end_user dev@roic.example (`user_header_name: X-OpenWebUI-User-Email`).
+  - Docs MCP tool registered.
+- Findings:
+  - The tool-server entry needs a `path` field; without it, a 500 that also printed the key into the container log.
+  - Open WebUI helper calls (title, tags, follow-ups) used app-dev's 3 req/min, and the first message got 429. Helpers are now off.
+  - roic-fast did not call the docs tool from Open WebUI, 0 of 2 tries (default and native modes).

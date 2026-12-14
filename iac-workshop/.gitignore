@@ -1,0 +1,10 @@
+.env
+__pycache__/
+results/*/raw/
+clients/keys.env
+clients/run-keys.env
+clients/demo-keys.env
+results/console/
+.DS_Store
+.lite
+results/doctor/

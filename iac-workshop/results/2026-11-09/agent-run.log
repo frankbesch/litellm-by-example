@@ -1,0 +1,4 @@
+[gateway] tools allowed for OPS_AUTOMATION_KEY: ['roic_tickets-get_ticket', 'roic_tickets-list_open_tickets', 'roic_status-system_status', 'roic_docs-search_docs']
+[tool call 1] roic_status-system_status({'system': 'payroll'})
+[tool result] {"state": "degraded", "detail": "Bank export job retrying; see INC-1043."}
+[answer] The payroll system is degraded due to a bank export job that is retrying. Ticket INC-1043 covers this issue.

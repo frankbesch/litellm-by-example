@@ -1,0 +1,16 @@
+python3 scripts/doctor.py
+make doctor, 2026-11-13 14:09 UTC
+
+WARN  Docker engine: 2 CPUs, 8 GB memory; this mode needs about 11 GB  ->  give Docker at least 11 GB
+OK    Docker's own disk: 24 GB free
+OK    all 7 containers running
+OK    gateway ready, database answering
+FIX   models missing: qwen3:4b-instruct  ->  make models, then make up
+OK    3 team keys accepted
+OK    a model answers through the gateway
+OK    .env private to you and git-ignored
+OK    MCP tool servers registered: 3 of 3
+
+1 to fix. Start with: make models, then make up. Then run make doctor again. If it still fails: make reinstall (keeps the models).
+Report saved: results/doctor/doctor-20261113-140921.txt (keys and secrets masked)
+make: *** [Makefile:39: doctor] Error 1

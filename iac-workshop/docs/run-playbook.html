@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LiteLLM playbook: run it, prove it, fix it</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --paper:#F1F1F9; --card:#FBFBFE; --ink:#22232E; --ink2:#5C5F78; --rule:#D0D2E6; --rule2:#E3E4F1; --signature:#A57C2C; --accent:#2E5F5A; --strategy:#557459; --ai:#1E5468; --governance:#8A681E; --risk:#8D3731; --data:#5A707E; --tint:#E4E5F3;
+        --strategy-bg:#DEE2E6; --ai-bg:#D8DEE8; --governance-bg:#E5E1DF; --risk-bg:#E5DBE1; --data-bg:#DFE2EA;
+        --mono:"IBM Plex Mono",Menlo,monospace; }
+body { font-family: "Avenir Next", "Inter", "Helvetica Neue", sans-serif; color: var(--ink);
+       font-size: 13pt; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.page { width: 13.333in; height: 7.5in; padding: 0.52in 0.62in 0.4in; background: var(--paper);
+        position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.main { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.tab { position: absolute; top: 0.21in; left: 0.62in; width: 0.5in; height: 4px; background: var(--signature); }
+.stamp { position: absolute; bottom: 0.22in; right: 0.62in; font-family: var(--mono); font-size: 7.6pt;
+         letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+.kicker { font-size: 10.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2); }
+h1 { font-size: 31pt; line-height: 1.08; font-weight: 700; margin-top: 6pt; text-wrap: balance; }
+.sub { font-size: 15pt; color: var(--ink2); margin-top: 5pt; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.26in; margin-top: 0.24in; }
+.card { background: var(--card); border: 1px solid var(--rule); border-top: 7px solid var(--c); padding: 13pt 16pt 13pt; }
+.card h2 { font-size: 15.5pt; font-weight: 700; color: var(--c); margin-bottom: 7pt; }
+.card ul { list-style: none; }
+.card li { position: relative; padding-left: 14pt; margin-top: 4pt; font-size: 12.2pt; line-height: 1.35; }
+.card li::before { content: "–"; position: absolute; left: 0; color: var(--ink2); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.label { margin-top: 0.26in; font-size: 10.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2); }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.22in; margin-top: 9pt; }
+.step { position: relative; background: var(--card); border: 1px solid var(--rule); padding: 10pt 12pt 11pt; }
+.step + .step::before { content: "→"; position: absolute; left: -0.185in; top: 40%; font-size: 12pt; color: var(--ink2); }
+.step .n { font-size: 19pt; font-weight: 700; color: var(--accent); line-height: 1; }
+.step h3 { font-size: 12.6pt; font-weight: 700; margin-top: 5pt; line-height: 1.2; }
+.step .cmd { font-family: var(--mono); font-size: 10.2pt; color: var(--ink); margin-top: 6pt; line-height: 1.35; }
+.step .why { font-size: 10pt; color: var(--ink2); margin-top: 3pt; line-height: 1.3; }
+.close code { font-size: 0.86em; }
+.close { margin-top: auto; background: var(--tint); border-left: 6px solid var(--accent); padding: 11pt 16pt; font-size: 14pt; font-weight: 600; }
+.footer { flex: 0 0 auto; margin-top: 9pt; padding-top: 6pt; border-top: 1px solid var(--rule); font-size: 9pt; color: var(--ink2); padding-right: 3.2in; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tab"></div>
+  <p class="stamp">Run playbook · v1.3 · Nov 2026</p>
+  <div class="main">
+    <p class="kicker">For the platform team</p>
+    <h1>LiteLLM playbook: run it, prove it, fix it</h1>
+    <p class="sub">The ROIC LiteLLM lab on your own laptop, from a fresh clone to tear-down.</p>
+
+    <div class="cards">
+      <section class="card" style="--c: var(--ai)">
+        <h2>Before you start</h2>
+        <ul>
+          <li>Docker VM: 6 CPUs and 14 GB memory</li>
+          <li>About 10 GB disk; internet once</li>
+          <li>macOS, Linux or Windows (WSL2)</li>
+        </ul>
+      </section>
+      <section class="card" style="--c: var(--accent)">
+        <h2>Read first</h2>
+        <ul>
+          <li><code>make start</code>: map, diagram, commands</li>
+          <li><code>README.md</code>: what is in the repo</li>
+          <li><code>LAB-GUIDE.md</code>: why, do, expect, if it fails</li>
+        </ul>
+      </section>
+      <section class="card" style="--c: var(--governance)">
+        <h2>When it breaks</h2>
+        <ul>
+          <li><code>make doctor</code> names the fix</li>
+          <li>Retry: <code>make down</code>, <code>make up</code></li>
+          <li><code>make reinstall</code> keeps the models</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="label">From zero to proven</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Get the repo</h3><div class="cmd">git clone<br>make start</div><div class="why">inside the new folder; opens the start page. Leave it running; use a second terminal</div></div>
+      <div class="step"><div class="n">2</div><h3>Check the host</h3><div class="cmd">make check</div><div class="why">downloads nothing</div></div>
+      <div class="step"><div class="n">3</div><h3>Load the models</h3><div class="cmd">make models</div><div class="why">once, about 4.3 GB</div></div>
+      <div class="step"><div class="n">4</div><h3>Start it</h3><div class="cmd">make up</div><div class="why">waits until healthy</div></div>
+      <div class="step"><div class="n">5</div><h3>Load the teams</h3><div class="cmd">make seed</div><div class="why">3 teams and their keys</div></div>
+      <div class="step"><div class="n">6</div><h3>Prove it</h3><div class="cmd">make test</div><div class="why">ends in ALL CHECKS PASSED</div></div>
+    </div>
+
+    <p class="close">Done for now: <code>make down</code> stops it and keeps the data. <code>make uninstall</code> removes everything it added.</p>
+  </div>
+  <p class="footer">Light mode, for an 11 GB VM: add <code>LITE=1</code> to <code>make check</code> and <code>make up</code>. Stuck? <code>make doctor</code> saves a report that names the problem.</p>
+</div>
+</body>
+</html>

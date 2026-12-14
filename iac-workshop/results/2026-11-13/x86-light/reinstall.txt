@@ -1,0 +1,190 @@
+make reset
+make[1]: Entering directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+docker compose -p roic -f langfuse.yml -f compose.yaml --profile webui down -v
+ Container roic-ollama-1 Stopping 
+ Container roic-client-1 Stopping 
+ Container roic-mcp-status-1 Stopping 
+ Container roic-litellm-1 Stopping 
+ Container roic-mcp-tickets-1 Stopping 
+ Container roic-ollama-1 Stopped 
+ Container roic-ollama-1 Removing 
+ Container roic-ollama-1 Removed 
+ Container roic-mcp-status-1 Stopped 
+ Container roic-mcp-status-1 Removing 
+ Container roic-mcp-status-1 Removed 
+ Container roic-mcp-tickets-1 Stopped 
+ Container roic-mcp-tickets-1 Removing 
+ Container roic-mcp-tickets-1 Removed 
+ Container roic-client-1 Stopped 
+ Container roic-client-1 Removing 
+ Container roic-client-1 Removed 
+ Container roic-mcp-docs-1 Stopping 
+ Container roic-litellm-1 Stopped 
+ Container roic-litellm-1 Removing 
+ Container roic-litellm-1 Removed 
+ Container roic-litellm-db-1 Stopping 
+ Container roic-litellm-db-1 Stopped 
+ Container roic-litellm-db-1 Removing 
+ Container roic-litellm-db-1 Removed 
+ Container roic-mcp-docs-1 Stopped 
+ Container roic-mcp-docs-1 Removing 
+ Container roic-mcp-docs-1 Removed 
+ Network roic_edge Removing 
+ Network roic_models Removing 
+ Network roic_tools Removing 
+ Network roic_default Removing 
+ Volume roic_litellm_postgres_data Removing 
+ Network roic_tools Removed 
+ Network roic_edge Removed 
+ Network roic_models Removed 
+ Network roic_default Removed 
+ Volume roic_litellm_postgres_data Removed 
+rm -f clients/keys.env .lite
+make[1]: Leaving directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+make up LITE=1
+make[1]: Entering directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+bash scripts/gen-env.sh
+docker compose -p roic -f langfuse.yml -f compose.yaml stop langfuse-web langfuse-worker clickhouse minio redis postgres 2>/dev/null
+docker compose -p roic -f langfuse.yml -f compose.yaml up -d --build litellm litellm-db ollama mcp-docs mcp-tickets mcp-status client
+ Image roic-mcp:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 585B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 190B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13.12-slim
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 60B done
+#5 DONE 0.0s
+
+#6 [1/4] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#6 resolve docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8 0.0s done
+#6 DONE 0.0s
+
+#7 [2/4] RUN pip install --no-cache-dir fastmcp==4.1.3 openai==3.37.0 httpx==0.28.1
+#7 CACHED
+
+#8 [3/4] WORKDIR /app
+#8 CACHED
+
+#9 [4/4] COPY server.py data.json ./
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:ef8eb9557fb20097e39c822540d4b048cbaa1704c774b1c7c12c404bcf638de2 done
+#10 exporting config sha256:746c055f954ccd312900a954ac66a0f64ebe1269287c45d70f245b5cae9a5313 done
+#10 exporting attestation manifest sha256:092448b8f68b8b08b5f942a32b3ebc69875fdd3fdfafac3a934f620f403ae332 done
+#10 exporting manifest list sha256:1b65067ff7da441b065db9ee124b8abe7a58d88e01175cdee8306e26ac24a24f done
+#10 naming to docker.io/library/roic-mcp:local done
+#10 unpacking to docker.io/library/roic-mcp:local done
+#10 DONE 0.1s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image roic-mcp:local Built 
+ Network roic_edge Creating 
+ Network roic_edge Created 
+ Network roic_models Creating 
+ Network roic_models Created 
+ Network roic_tools Creating 
+ Network roic_tools Created 
+ Network roic_default Creating 
+ Network roic_default Created 
+ Volume roic_litellm_postgres_data Creating 
+ Volume roic_litellm_postgres_data Created 
+ Container roic-ollama-1 Creating 
+ Container roic-litellm-db-1 Creating 
+ Container roic-mcp-docs-1 Creating 
+ Container roic-ollama-1 Created 
+ Container roic-mcp-docs-1 Created 
+ Container roic-client-1 Creating 
+ Container roic-mcp-status-1 Creating 
+ Container roic-mcp-tickets-1 Creating 
+ Container roic-litellm-db-1 Created 
+ Container roic-litellm-1 Creating 
+ Container roic-mcp-status-1 Created 
+ Container roic-mcp-tickets-1 Created 
+ Container roic-client-1 Created 
+ Container roic-litellm-1 Created 
+ Container roic-ollama-1 Starting 
+ Container roic-mcp-docs-1 Starting 
+ Container roic-litellm-db-1 Starting 
+ Container roic-mcp-docs-1 Started 
+ Container roic-mcp-status-1 Starting 
+ Container roic-client-1 Starting 
+ Container roic-mcp-tickets-1 Starting 
+ Container roic-ollama-1 Started 
+ Container roic-litellm-db-1 Started 
+ Container roic-litellm-db-1 Waiting 
+ Container roic-mcp-tickets-1 Started 
+ Container roic-client-1 Started 
+ Container roic-mcp-status-1 Started 
+ Container roic-litellm-db-1 Healthy 
+ Container roic-litellm-1 Starting 
+ Container roic-litellm-1 Started 
+touch .lite
+bash scripts/wait-healthy.sh
+gateway readiness=200 langfuse health=skipped (LITE=1)
+local model answers: HTTP 200
+MCP servers registered: 3
+tool call through gateway: OK ({"content": [{"text": "{\"state\":\"operational\",\"detail\":\"All services norm)
+READY
+make[1]: Leaving directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+make seed
+make[1]: Entering directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+python3 scripts/seed.py
+team data-science created: models=['roic-reasoning', 'roic-fast', 'roic-embed', 'roic-fast-openai'] budget=$5.0/30d rpm=60 tools=['roic_docs']
+team ops-automation created: models=['roic-reasoning', 'roic-fast'] budget=$2.0/30d rpm=30 tools=['roic_docs', 'roic_tickets', 'roic_status']
+team app-dev created: models=['roic-fast', 'roic-embed'] budget=$1.0/30d rpm=3 tools=['roic_docs']
+keys written to clients/keys.env (values not shown)
+make[1]: Leaving directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+make test
+make[1]: Entering directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'
+bash scripts/gates.sh
+run keys ready for run-20261113-141631 (values not shown)
+PASS  G1  team machine -> model server by name is unreachable  name not resolvable
+PASS  G1  team machine -> model server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> ticket tool server by name is unreachable  name not resolvable
+PASS  G1  team machine -> ticket tool server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> gateway answers  HTTP 200
+PASS  G1  call without a key is refused  HTTP 401: Authentication Error, No api key passed in.
+PASS  G2  app-dev key on a model its team may not use is refused  HTTP 403: The requested model 'roic-reasoning' is not available for this API key
+PASS  G2  data-science key on the same model is allowed  HTTP 200
+PASS  G2  fresh team with 2 requests/min: allowed, allowed, then 429  codes [200, 200, 429]
+PASS  G3  ops key sees ticket AND status tools  ['roic_tickets-get_ticket', 'roic_tickets-list_open_tickets', 'roic_status-system_status', 'roic_docs-search_docs']
+PASS  G3  app-dev key sees docs only  ['roic_docs-search_docs']
+PASS  G3  same ticket endpoint: ops allowed, app-dev refused with reason  ops HTTP 200; app-dev HTTP 403: The key is not allowed to access the requested MCP servers: roic_ticke
+PASS  G3  app-dev tool call to tickets is refused  Error: User not allowed to call this tool.
+PASS  G3  ops tool call runs through the gateway  {'system': 'vpn', 'state': 'open', 'priority': 'P2', 'summar
+PASS  G4  prompt with an SSN is blocked before the model  HTTP 400: Content blocked: us_ssn pattern detected
+PASS  G4  prompt with a card number is blocked  HTTP 400: Content blocked: credit_card pattern detected
+PASS  G4  prompt-injection attempt is blocked  HTTP 400: Content blocked: prompt_injection_system_prompt conditional
+PASS  G4  email prompt passes (masking is proven by the auditor)  HTTP 200
+PASS  G4  card number in a model RESPONSE is masked on the way out  HTTP 200: '[CREDIT_CARD_REDACTED]'
+PASS  G4  tool call carrying an SSN is blocked  Error: Content blocked: us_ssn pattern detected
+PASS  G5  key budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Key=run-budget-key (sk-...-RhQ) Cu
+PASS  G5  team budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Team=c1595537-11a6-48f2-92bc-2e0ae
+
+22 of 22 team-side checks passed
+EVIDENCE {"run_id": "run-20261113-141631", "calls": {"ds_ok": "df52aa79-956a-4fe3-8fe6-b30089634733", "email": "8ee58c1a-e13c-4028-a2d2-7621fe856ad6", "response_mask": "9a57fce6-fdbd-48f8-aa71-695717ba8c91"}, "tool_call_start": "2026-11-13T14:17:15Z"}
+PASS  AUDIT  G1 call charged to data-science at the rate card  team=data-science tokens=46+3 recorded=$0.00000580 expected=$0.00000580
+PASS  AUDIT  G4 email was masked before the model (gateway record)  stored request: [{"role": "user", "content": "Repeat exactly, nothing else: contact [E | pii-mask counted {'email': 1}
+PASS  AUDIT  G4 response-check masked a card number in model output (gateway record)  pii-block on input: success | response-check counted {'credit_card': 1}
+PASS  AUDIT  G3 ops ticket tool call charged at its configured price  tool=roic_tickets/get_ticket recorded=$0.005 configured=$0.005 team=ops-automation
+SKIP  G5 Langfuse trace check: the stack was started with LITE=1 (no Langfuse)
+PASS  AUDIT  G2 app-dev team profile: 3 requests/min, roic-fast and roic-embed only  rpm_limit=3 models=['roic-fast', 'roic-embed']
+
+5 of 5 auditor checks passed
+ALL CHECKS PASSED (run-20261113-141631)
+saved results/2026-11-13/gates-141631.log
+make[1]: Leaving directory '/home/runner/work/roic-litellm-workshop/roic-litellm-workshop'

@@ -1,0 +1,19 @@
+{
+  "docs": [
+    {"title": "VPN access policy", "summary": "Staff request VPN access through the IT portal. Contractors need manager approval. Sessions expire after 12 hours."},
+    {"title": "Payroll run calendar", "summary": "Payroll runs on the 15th and the last business day. Changes close three business days before each run."},
+    {"title": "ERP change freeze", "summary": "No ERP changes during quarter-end close, from the 25th of the last month of each quarter to the 5th of the next month."},
+    {"title": "GenAI acceptable use", "summary": "Use only the internal AI gateway. Do not paste customer personal data, credentials, or card numbers into prompts."}
+  ],
+  "tickets": {
+    "INC-1042": {"system": "vpn", "state": "open", "priority": "P2", "summary": "VPN drops every 20 minutes for the Denver office."},
+    "INC-1043": {"system": "payroll", "state": "open", "priority": "P1", "summary": "Payroll export to the bank failed for one cost center."},
+    "INC-1039": {"system": "erp", "state": "closed", "priority": "P3", "summary": "ERP report timeout fixed by index rebuild."},
+    "INC-1031": {"system": "payroll", "state": "closed", "priority": "P3", "summary": "Synthetic test record: caller read SSN 123-45-6789 over the phone; the agent pasted it into the ticket."}
+  },
+  "status": {
+    "payroll": {"state": "degraded", "detail": "Bank export job retrying; see INC-1043."},
+    "vpn": {"state": "degraded", "detail": "Intermittent drops in one region; see INC-1042."},
+    "erp": {"state": "operational", "detail": "All services normal."}
+  }
+}

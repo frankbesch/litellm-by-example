@@ -1,0 +1,15 @@
+python3 scripts/doctor.py
+make doctor, 2026-11-13 14:15 UTC
+
+WARN  Docker engine: 2 CPUs, 8 GB memory; this mode needs about 11 GB  ->  give Docker at least 11 GB
+OK    Docker's own disk: 22 GB free
+OK    all 7 containers running
+OK    gateway ready, database answering
+OK    3 models present
+OK    3 team keys accepted
+OK    a model answers through the gateway
+OK    .env private to you and git-ignored
+OK    MCP tool servers registered: 3 of 3
+
+HEALTHY: nothing to fix. Prove the controls with make test.
+Report saved: results/doctor/doctor-20261113-141529.txt (keys and secrets masked)

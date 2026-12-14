@@ -1,0 +1,40 @@
+python3 scripts/preflight.py
+ROIC workshop preflight
+
+OK    gateway healthy  (HTTP 200)
+OK    team keys present
+OK    team keys accepted by the gateway
+OK    model keep-alive 2h  (now 2h)
+OK    app-dev at baseline  (app-dev models now: roic-embed, roic-fast   <- baseline)
+OK    models warm  (61.3 s)
+OK    beat 0a Gateway is up  (0.2 s / 0.1 s)
+OK    beat 1a One URL serves ROIC's model names  (0.0 s / 0.0 s)
+OK    beat 1b A call: who served it, what it cost  (1.1 s / 0.8 s)
+OK    beat 1c Bypass the gateway: not found by name  (0.1 s / 0.1 s)
+OK    beat 1d Different endpoint type, same door  (0.2 s / 0.1 s)
+OK    beat 2a App dev sees only its models  (0.0 s)
+OK    beat 2b A model it may not use: refused with 403  (0.0 s)
+OK    beat 2c A rate limit, tripped live  (0.5 s / 0.4 s)
+OK    beat 2d Same model, a team that may use it  (7.2 s / 9.5 s)
+OK    beat 3a Ops agent: tools granted by the gateway  (9.5 s / 3.9 s)
+OK    beat 3b Same agent, app dev's key  (2.8 s)
+OK    beat 3c Call the ticket server anyway: refused  (0.2 s / 0.2 s)
+OK    beat 3d One tool call, priced and reconciled  (13.1 s / 13.1 s)
+OK    beat 4a A social security number: blocked at the gateway  (0.0 s / 0.0 s)
+OK    beat 4b An email is masked: what the model actually received  (13.2 s / 3.6 s)
+OK    beat 4c The filter's limit, shown honestly  (0.5 s / 0.2 s)
+OK    beat 4d Your turn: type anything; the gateway decides  (7.2 s / 13.7 s)
+OK    beat 5a Showback by team, model and tool  (1.4 s / 1.2 s)
+OK    beat 5b Spend per person, not only per team  (6.3 s / 3.2 s)
+OK    beat 5c Every row reconciles to the rate card  (0.1 s / 0.1 s)
+OK    beat 6a What changes on the platform  (0.0 s / 0.0 s)
+OK    beat 7a break: make test fails on exactly the two predicted checks  (34 s)
+OK    beat 7b revert: make test passes  (28 s)
+OK    app-dev left at baseline
+OK    no key-like strings in recorded runs
+
+21 live beats and 2 break-and-catch beats checked in 239 s.
+GO. Every beat works live, and each has a labeled recorded fallback.
+real 239.43
+user 2.31
+sys 1.19

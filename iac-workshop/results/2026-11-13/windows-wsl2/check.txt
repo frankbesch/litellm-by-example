@@ -1,0 +1,18 @@
+PASS  WSL2 Linux detected
+PASS  line endings are LF
+PASS  make found
+PASS  curl found
+PASS  jq found
+PASS  openssl found
+PASS  python3 3.12.3
+PASS  Docker engine reachable (Docker Desktop, x86_64)
+PASS  Compose 5.7.0 (docker compose)
+PASS  Docker CPUs: 6
+PASS  Docker memory: ~15 GB
+PASS  disk free: 954 GB
+PASS  port 4000 free
+PASS  port 3001 free
+PASS  port 4100 free
+PASS  port 3000 free
+
+READY: run make models, then make up

@@ -1,0 +1,35 @@
+run keys ready for run-20261112-205744 (values not shown)
+PASS  G1  team machine -> model server by name is unreachable  name not resolvable
+PASS  G1  team machine -> model server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> ticket tool server by name is unreachable  name not resolvable
+PASS  G1  team machine -> ticket tool server by IP is unreachable  timed out (no route)
+PASS  G1  team machine -> gateway answers  HTTP 200
+PASS  G1  call without a key is refused  HTTP 401: Authentication Error, No api key passed in.
+FAIL  G2  app-dev key on a model its team may not use is refused  HTTP 200: {}
+PASS  G2  data-science key on the same model is allowed  HTTP 200
+PASS  G2  fresh team with 2 requests/min: allowed, allowed, then 429  codes [200, 200, 429]
+PASS  G3  ops key sees ticket AND status tools  ['roic_tickets-get_ticket', 'roic_tickets-list_open_tickets', 'roic_status-system_status', 'roic_docs-search_docs']
+PASS  G3  app-dev key sees docs only  ['roic_docs-search_docs']
+PASS  G3  same ticket endpoint: ops allowed, app-dev refused with reason  ops HTTP 200; app-dev HTTP 403: The key is not allowed to access the requested MCP servers: roic_ticke
+PASS  G3  app-dev tool call to tickets is refused  Error: User not allowed to call this tool.
+PASS  G3  ops tool call runs through the gateway  {'system': 'vpn', 'state': 'open', 'priority': 'P2', 'summar
+PASS  G4  prompt with an SSN is blocked before the model  HTTP 400: Content blocked: us_ssn pattern detected
+PASS  G4  prompt with a card number is blocked  HTTP 400: Content blocked: credit_card pattern detected
+PASS  G4  prompt-injection attempt is blocked  HTTP 400: Content blocked: prompt_injection_system_prompt conditional
+PASS  G4  email prompt passes (masking is proven by the auditor)  HTTP 200
+PASS  G4  card number in a model RESPONSE is masked on the way out  HTTP 200: '[CREDIT_CARD_REDACTED]'
+PASS  G4  tool call carrying an SSN is blocked  Error: Content blocked: us_ssn pattern detected
+PASS  G5  key budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Key=run-budget-key (sk-...mAMw) Cu
+PASS  G5  team budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Team=46197468-9158-4ab5-b8b0-44af9
+
+21 of 22 team-side checks passed
+EVIDENCE {"run_id": "run-20261112-205744", "calls": {"ds_ok": "a38a07ea-903a-470b-b317-13763a50c3ff", "email": "34c6497a-476a-4d83-9cc7-12b470dc27b1", "response_mask": "3384a40a-3904-4de2-a5da-aff72d61891a"}, "tool_call_start": "2026-11-13T02:57:55Z"}
+PASS  AUDIT  G1 call charged to data-science at the rate card  team=data-science tokens=46+3 recorded=$0.00000580 expected=$0.00000580
+PASS  AUDIT  G4 email was masked before the model (gateway record)  stored request: [{"role": "user", "content": "Repeat exactly, nothing else: contact [E | pii-mask counted {'email': 1}
+PASS  AUDIT  G4 response-check masked a card number in model output (gateway record)  pii-block on input: success | response-check counted {'credit_card': 1}
+PASS  AUDIT  G3 ops ticket tool call charged at its configured price  tool=roic_tickets/get_ticket recorded=$0.005 configured=$0.005 team=ops-automation
+PASS  AUDIT  G5 Langfuse trace of this run's email call: team ops-automation, masked input, cost recorded  25 generations since 2026-11-13T02:57:55Z; cost $0.000018
+FAIL  AUDIT  G2 app-dev team profile: 3 requests/min, roic-fast and roic-embed only  rpm_limit=3 models=['roic-fast', 'roic-embed', 'roic-reasoning']
+
+5 of 6 auditor checks passed
+CHECKS FAILED (run-20261112-205744): team-side exit 1, auditor exit 1

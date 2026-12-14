@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROIC playbook: from the workshop to the first team</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --paper:#F1F1F9; --card:#FBFBFE; --ink:#22232E; --ink2:#5C5F78; --rule:#D0D2E6; --rule2:#E3E4F1; --signature:#A57C2C; --accent:#2E5F5A; --strategy:#557459; --ai:#1E5468; --governance:#8A681E; --risk:#8D3731; --data:#5A707E; --tint:#E4E5F3;
+        --strategy-bg:#DEE2E6; --ai-bg:#D8DEE8; --governance-bg:#E5E1DF; --risk-bg:#E5DBE1; --data-bg:#DFE2EA;
+        --mono:"IBM Plex Mono",Menlo,monospace; }
+body { font-family: "Avenir Next", "Inter", "Helvetica Neue", sans-serif; color: var(--ink);
+       font-size: 13pt; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.page { width: 13.333in; height: 7.5in; padding: 0.52in 0.62in 0.4in; background: var(--paper);
+        position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.main { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.tab { position: absolute; top: 0.21in; left: 0.62in; width: 0.5in; height: 4px; background: var(--signature); }
+.stamp { position: absolute; bottom: 0.22in; right: 0.62in; font-family: var(--mono); font-size: 7.6pt;
+         letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+.kicker { font-size: 10.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2); }
+h1 { font-size: 31pt; line-height: 1.08; font-weight: 700; margin-top: 6pt; text-wrap: balance; }
+.sub { font-size: 15pt; color: var(--ink2); margin-top: 5pt; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.26in; margin-top: 0.24in; }
+.card { background: var(--card); border: 1px solid var(--rule); border-top: 7px solid var(--c); padding: 13pt 16pt 13pt; }
+.card h2 { font-size: 15.5pt; font-weight: 700; color: var(--c); margin-bottom: 7pt; }
+.card ul { list-style: none; }
+.card li { position: relative; padding-left: 14pt; margin-top: 4pt; font-size: 12.2pt; line-height: 1.35; }
+.card li::before { content: "–"; position: absolute; left: 0; color: var(--ink2); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.label { margin-top: 0.26in; font-size: 10.5pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2); }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.22in; margin-top: 9pt; }
+.step { position: relative; background: var(--card); border: 1px solid var(--rule); padding: 10pt 12pt 11pt; }
+.step + .step::before { content: "→"; position: absolute; left: -0.185in; top: 40%; font-size: 12pt; color: var(--ink2); }
+.step .n { font-size: 19pt; font-weight: 700; color: var(--accent); line-height: 1; }
+.step h3 { font-size: 12.6pt; font-weight: 700; margin-top: 5pt; line-height: 1.2; }
+.step .cmd { font-family: var(--mono); font-size: 10.2pt; color: var(--ink); margin-top: 6pt; line-height: 1.35; }
+.step .why { font-size: 10pt; color: var(--ink2); margin-top: 3pt; line-height: 1.3; }
+.close code { font-size: 0.86em; }
+.close { margin-top: auto; background: var(--tint); border-left: 6px solid var(--accent); padding: 11pt 16pt; font-size: 14pt; font-weight: 600; }
+.footer { flex: 0 0 auto; margin-top: 9pt; padding-top: 6pt; border-top: 1px solid var(--rule); font-size: 9pt; color: var(--ink2); padding-right: 3.2in; }
+.kpi .src { font-size: 9.6pt; color: var(--ink2); margin-top: 6pt; }
+.kpi .kwhy { font-size: 11pt; color: var(--ink); margin-top: 7pt; line-height: 1.3; }
+.kpi h3 { margin-top: 0; font-size: 12pt; }
+.kpi::before { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="tab"></div>
+  <p class="stamp">ROIC playbook · v1.3 · Nov 2026</p>
+  <div class="main">
+    <p class="kicker">For ROIC's platform team · after the workshop</p>
+    <h1>ROIC playbook: from the workshop to the first team</h1>
+    <p class="sub">Run it yourselves, onboard one team, land it on the private AI platform, and measure from day one.</p>
+
+    <div class="cards">
+      <section class="card" style="--c: var(--ai)">
+        <h2>1. Run it yourselves</h2>
+        <ul>
+          <li><code>make test</code> green on your laptop</li>
+          <li>Lab exercise 1: add a team</li>
+          <li>Finance view: <code>scripts/showback.py</code></li>
+        </ul>
+      </section>
+      <section class="card" style="--c: var(--accent)">
+        <h2>2. Onboard the first team</h2>
+        <ul>
+          <li>One team, one use case, one owner</li>
+          <li>Its models, budget and rate limit</li>
+          <li>Only the tools it needs (exercise 2)</li>
+        </ul>
+      </section>
+      <section class="card" style="--c: var(--governance)">
+        <h2>3. Land it on the platform</h2>
+        <ul>
+          <li>First: which IdP group is which team</li>
+          <li>Then network, ingress and secrets</li>
+          <li>12 decisions: <code>docs/platform-landing.md</code></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="label">Measure from day one: the 90-day review</p>
+    <div class="steps">
+      <div class="step kpi"><h3>Active teams and keys</h3><div class="src">per week · spend logs</div><div class="kwhy">Adoption beyond the first use case</div></div>
+      <div class="step kpi"><h3>Calls and tokens</h3><div class="src">per team and model · spend logs</div><div class="kwhy">Where demand is growing</div></div>
+      <div class="step kpi"><h3>Tool calls</h3><div class="src">per tool and team · spend logs</div><div class="kwhy">Which internal systems agents rely on</div></div>
+      <div class="step kpi"><h3>Budget used</h3><div class="src">per team · team list</div><div class="kwhy">Teams near budget are ready to expand</div></div>
+      <div class="step kpi"><h3>Blocked and masked</h3><div class="src">per 1,000 calls · guardrail records</div><div class="kwhy">Compliance posture, and training needs</div></div>
+      <div class="step kpi"><h3>Cost per task</h3><div class="src">spend logs joined with outcomes</div><div class="kwhy">The value number leadership reads</div></div>
+    </div>
+
+    <p class="close">After your first run, we meet for 30 minutes: read the gateway's records, and set the 90-day baseline.</p>
+  </div>
+  <p class="footer">Sources in this repo: LAB-GUIDE.md, exercises 1 and 2; docs/platform-landing.md, section 2; docs/showback.md, section 5 (also latency and GPU use).</p>
+</div>
+</body>
+</html>

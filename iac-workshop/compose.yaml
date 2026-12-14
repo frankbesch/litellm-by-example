@@ -1,0 +1,176 @@
+# ROIC governed AI platform: workshop stack. Laptop only, not production.
+# Run with the Makefile: `make up`. Langfuse services come from langfuse.yml.
+#
+# Networks are the R1 control:
+#   edge   - team clients. Can reach the gateway; not the model or tool servers.
+#   models - internal, no internet. Gateway and model server only.
+#   tools  - internal, no internet. Gateway and MCP tool servers only.
+#   default - gateway, its database, and Langfuse.
+
+# Every service caps its Docker log at 3 files of 10 MB. Without a cap, a service that loops on an error
+# (for example ClickHouse when the disk is full) can grow its log until the Docker disk fills.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+networks:
+  edge: {}
+  models:
+    internal: true
+  tools:
+    internal: true
+
+volumes:
+  litellm_postgres_data: {}
+  open_webui_data: {}
+  roic_ollama:
+    external: true
+
+services:
+  litellm:
+    image: docker.litellm.ai/berriai/litellm:v1.106.6@sha256:37e2dafb088a7723beb998590682957386dfc83ffea1848486f8e0e5cfac0b06   # tag and digest (multi-arch index): docs/limits.md, supply chain
+    logging: *logging
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    ports:
+      - 127.0.0.1:4000:4000
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY:?}
+      DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD:?}@litellm-db:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:?}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:?}
+      LANGFUSE_HOST: http://langfuse-web:3000
+      LITELLM_TELEMETRY: "False"
+      MODEL_ENDPOINT_TOKEN: lab-placeholder-token   # stands in for a serving-endpoint token (not a secret here)
+    networks: [default, edge, models, tools]
+    depends_on:
+      litellm-db:
+        condition: service_healthy
+
+  litellm-db:
+    image: docker.io/postgres:16@sha256:5db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a   # 16.15-1.pgdg13+2
+    logging: *logging
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: ${LITELLM_DB_PASSWORD:?}
+      POSTGRES_DB: litellm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - litellm_postgres_data:/var/lib/postgresql/data
+    networks: [default]
+
+  # Model server. No published port, internal network only: no team can bypass the gateway.
+  # Models are loaded into the roic_ollama volume by `make models` (a separate container with internet).
+  ollama:
+    image: ollama/ollama:0.40.8
+    logging: *logging
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-5m}   # unload idle models after 5 min (frees ~5 GB); `make preflight` sets 2h for a live session
+      OLLAMA_NUM_PARALLEL: "2"
+    volumes:
+      - roic_ollama:/root/.ollama
+    networks: [models]
+
+  # Optional Presidio PII guardrail (open source, Microsoft). Off by default in config.yaml; no host ports.
+  presidio-analyzer:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    logging: *logging
+    restart: unless-stopped
+    networks: [models]
+  presidio-anonymizer:
+    image: mcr.microsoft.com/presidio-anonymizer:latest
+    logging: *logging
+    restart: unless-stopped
+    networks: [models]
+
+  # Internal tools, exposed to agents only through the gateway's MCP endpoint.
+  mcp-docs:
+    build: ./mcp
+    image: roic-mcp:local
+    logging: *logging
+    command: ["python", "server.py", "docs"]
+    networks: [tools]
+  mcp-tickets:
+    image: roic-mcp:local
+    logging: *logging
+    command: ["python", "server.py", "tickets"]
+    networks: [tools]
+    depends_on: [mcp-docs]
+  mcp-status:
+    image: roic-mcp:local
+    logging: *logging
+    command: ["python", "server.py", "status"]
+    networks: [tools]
+    depends_on: [mcp-docs]
+
+  # Stands in for a team laptop: on the edge network only, so it can reach the gateway, and not the model or tool servers.
+  client:
+    image: roic-mcp:local
+    logging: *logging
+    command: ["sleep", "infinity"]
+    working_dir: /work
+    volumes:
+      - ./clients:/work:ro
+    networks: [edge]
+    depends_on: [mcp-docs]
+
+  # App-dev chat UI (optional: `make webui`, after `make seed`). It is a team machine: edge network only,
+  # app-dev's key only. It sees app-dev's models and the docs tool, all through the gateway, and forwards
+  # each signed-in user's email so LiteLLM can attribute spend per person (general_settings.user_header_name).
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.12.3-slim
+    logging: *logging
+    profiles: ["webui"]
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:3001:8080
+    environment:
+      WEBUI_AUTH: "True"
+      WEBUI_ADMIN_EMAIL: dev@roic.example
+      WEBUI_ADMIN_NAME: ROIC app dev
+      WEBUI_ADMIN_PASSWORD: ${OPENWEBUI_ADMIN_PASSWORD:?}
+      WEBUI_SECRET_KEY: ${OPENWEBUI_SECRET_KEY:?}
+      ENABLE_SIGNUP: "False"
+      ENABLE_PERSISTENT_CONFIG: "False"
+      ENABLE_OLLAMA_API: "False"
+      OPENAI_API_BASE_URL: http://litellm:4000/v1
+      OPENAI_API_KEY: ${APP_DEV_KEY:-}   # set by `make webui` from clients/keys.env
+      ENABLE_FORWARD_USER_INFO_HEADERS: "True"
+      TOOL_SERVER_CONNECTIONS: '[{"type":"mcp","url":"http://litellm:4000/roic_docs/mcp","path":"","auth_type":"bearer","key":"${APP_DEV_KEY:-}","config":{"enable":true},"info":{"id":"roic_docs","name":"ROIC docs search","description":"Internal documentation, through the gateway"}}]'
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: http://litellm:4000/v1
+      RAG_OPENAI_API_KEY: ${APP_DEV_KEY:-}
+      RAG_EMBEDDING_MODEL: roic-embed
+      ENABLE_WEB_SEARCH: "False"
+      ENABLE_IMAGE_GENERATION: "False"
+      # Background helper calls (titles, tags, follow-ups...) count against app-dev's 3 requests/min.
+      # Off, so the team's limit goes to what users ask. Finding: side calls consume team quota.
+      ENABLE_TITLE_GENERATION: "False"
+      ENABLE_TAGS_GENERATION: "False"
+      ENABLE_FOLLOW_UP_GENERATION: "False"
+      ENABLE_AUTOCOMPLETE_GENERATION: "False"
+      ENABLE_RETRIEVAL_QUERY_GENERATION: "False"
+      ENABLE_SEARCH_QUERY_GENERATION: "False"
+      ENABLE_IMAGE_PROMPT_GENERATION: "False"
+      ENABLE_COMMUNITY_SHARING: "False"
+      ENABLE_EVALUATION_ARENA_MODELS: "False"
+      OFFLINE_MODE: "true"
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+      ANONYMIZED_TELEMETRY: "false"
+    volumes:
+      - open_webui_data:/app/backend/data
+    networks: [edge]
+    depends_on: [litellm]

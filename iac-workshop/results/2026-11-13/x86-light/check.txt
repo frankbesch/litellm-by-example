@@ -1,0 +1,17 @@
+PASS  line endings are LF
+PASS  make found
+PASS  curl found
+PASS  jq found
+PASS  openssl found
+PASS  python3 3.14.4
+PASS  Docker engine reachable (Ubuntu 26.04.1 LTS, x86_64)
+PASS  Compose 5.1.3 (docker compose)
+WARN  Docker CPUs: 2 (6 recommended; calls will be slower)
+FIX   Docker memory: ~7 GB; give the Docker VM 11 GB (Colima: colima start --cpu 6 --memory 11; Docker Desktop on macOS: Settings, Resources; on Windows with WSL2: memory=12GB in %UserProfile%\.wslconfig, then wsl --shutdown)
+PASS  disk free: 36 GB
+PASS  port 4000 free
+PASS  port 3001 free
+PASS  port 4100 free
+
+NOT READY: fix the lines marked FIX, then run make check again
+make: *** [Makefile:17: check] Error 1

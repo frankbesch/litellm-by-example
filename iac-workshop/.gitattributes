@@ -1,0 +1,6 @@
+# Keep LF line endings on every platform. Git for Windows converts to CRLF by default,
+# which breaks the shell scripts and the Makefile when the lab runs inside WSL2.
+* text=auto eol=lf
+*.pdf  binary
+*.pptx binary
+*.png  binary

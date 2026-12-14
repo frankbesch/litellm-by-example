@@ -1,0 +1,11 @@
+               total        used        free      shared  buff/cache   available
+Mem:            7930        4066         130          66        4113        3864
+Swap:           3071           0        3071
+NAME                 MEM USAGE / LIMIT
+roic-litellm-1       646MiB / 7.745GiB
+roic-client-1        432KiB / 7.745GiB
+roic-mcp-tickets-1   75.73MiB / 7.745GiB
+roic-mcp-status-1    75.76MiB / 7.745GiB
+roic-litellm-db-1    36.43MiB / 7.745GiB
+roic-mcp-docs-1      75.93MiB / 7.745GiB
+roic-ollama-1        2.119GiB / 7.745GiB

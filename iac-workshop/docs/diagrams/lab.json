@@ -1,0 +1,246 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "ROIC workshop lab: one gateway, four networks",
+  "output": "lab.html",
+  "quality_profile": "showcase"
+ },
+ "components": [
+  {
+   "id": "client",
+   "type": "external",
+   "label": "Team machine",
+   "sublabel": "client container",
+   "tag": "edge",
+   "pos": [
+    40,
+    190
+   ],
+   "size": [
+    150,
+    60
+   ]
+  },
+  {
+   "id": "webui",
+   "type": "external",
+   "label": "Open WebUI",
+   "sublabel": "optional, :3001",
+   "tag": "edge",
+   "pos": [
+    40,
+    310
+   ],
+   "size": [
+    150,
+    60
+   ]
+  },
+  {
+   "id": "gateway",
+   "type": "security",
+   "label": "LiteLLM gateway",
+   "sublabel": ":4000, joins all four networks",
+   "tag": "v1.106.6",
+   "pos": [
+    370,
+    170
+   ],
+   "size": [
+    190,
+    200
+   ]
+  },
+  {
+   "id": "ollama",
+   "type": "backend",
+   "label": "Ollama",
+   "sublabel": "local models, no port",
+   "pos": [
+    720,
+    30
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "docs",
+   "type": "backend",
+   "label": "MCP docs",
+   "sublabel": "tool server",
+   "pos": [
+    720,
+    165
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "tickets",
+   "type": "backend",
+   "label": "MCP tickets",
+   "sublabel": "tool server",
+   "pos": [
+    720,
+    245
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "status",
+   "type": "backend",
+   "label": "MCP status",
+   "sublabel": "tool server",
+   "pos": [
+    720,
+    325
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "pg",
+   "type": "database",
+   "label": "Postgres",
+   "sublabel": "keys, teams, spend",
+   "pos": [
+    260,
+    540
+   ],
+   "size": [
+    160,
+    60
+   ]
+  },
+  {
+   "id": "langfuse",
+   "type": "cloud",
+   "label": "Langfuse",
+   "sublabel": "traces, :3000, off with LITE=1",
+   "pos": [
+    510,
+    540
+   ],
+   "size": [
+    190,
+    60
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "security-group",
+   "label": "edge network: team machines",
+   "wraps": [
+    "client",
+    "webui"
+   ],
+   "pad": 16
+  },
+  {
+   "kind": "security-group",
+   "label": "models network: internal, no internet",
+   "wraps": [
+    "ollama"
+   ],
+   "pad": 16
+  },
+  {
+   "kind": "security-group",
+   "label": "tools network: internal, no internet",
+   "wraps": [
+    "docs",
+    "tickets",
+    "status"
+   ],
+   "pad": 16
+  },
+  {
+   "kind": "security-group",
+   "label": "default network: gateway data and traces",
+   "wraps": [
+    "pg",
+    "langfuse"
+   ],
+   "pad": 16
+  }
+ ],
+ "connections": [
+  {
+   "from": "client",
+   "to": "gateway",
+   "label": "key",
+   "variant": "emphasis"
+  },
+  {
+   "from": "webui",
+   "to": "gateway",
+   "label": "app-dev key",
+   "variant": "emphasis"
+  },
+  {
+   "from": "gateway",
+   "to": "ollama",
+   "label": "model calls"
+  },
+  {
+   "from": "gateway",
+   "to": "docs",
+   "label": "MCP",
+   "variant": "security"
+  },
+  {
+   "from": "gateway",
+   "to": "tickets",
+   "label": "MCP",
+   "variant": "security"
+  },
+  {
+   "from": "gateway",
+   "to": "status",
+   "label": "MCP",
+   "variant": "security"
+  },
+  {
+   "from": "gateway",
+   "to": "pg",
+   "label": "spend"
+  },
+  {
+   "from": "gateway",
+   "to": "langfuse",
+   "label": "traces",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "What the networks enforce",
+   "items": [
+    "Team machines reach the gateway, and not the model or tool servers",
+    "Only the gateway joins the models and tools networks",
+    "Ollama and the tool servers publish no host port"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Gateway controls",
+   "items": [
+    "Keys, teams, budgets, rate limits",
+    "Guardrails on prompts, responses, tool arguments",
+    "Assumed prices for tokens and tool calls"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+# x86 Linux check of the workshop lab (iac-workshop/), on a GitHub-hosted runner (ubuntu-latest, x86_64).
+#
+# Purpose: show that the lab's pinned images and scripts run on amd64 Linux. The standard runner can be as
+# small as 2 vCPU and 7 GB RAM, so this is a REDUCED path, not the full lab.
+#
+# Covers:
+#   - make check LITE=1 (output kept; the memory and CPU lines are expected to report FIX/WARN on a small runner)
+#   - LITE=1 stack: gateway, its database, the model server plus three tool servers and the team-laptop container
+#   - one chat model (granite3.3:2b) and the embedding model; qwen3:4b-instruct only if "full_models" is ticked
+#   - make up (with its readiness check), make seed, make test (team-side gates, then auditor checks)
+#   - make doctor on the running lab: full models must be HEALTHY; reduced must name only the missing qwen3:4b-instruct
+#   - make reinstall LITE=1 (YES=1): deletes the lab data and keys, keeps the models, then up, seed and test again,
+#     judged by the same rules as the first make test
+# Skips:
+#   - Langfuse and its five services (LITE=1): the Langfuse trace check reports SKIP
+#   - qwen3:4b-instruct by default: the three checks that need roic-reasoning are the only allowed failures
+#     (data-science allowed on roic-reasoning; card masked in a model response; its auditor record).
+#     The job passes only on the completed totals: 20 of 22 and 4 of 5 (reduced) or ALL CHECKS PASSED (full).
+#   - Open WebUI, the workshop console, preflight, demo, and any timing or latency measurement
+# Needs no secrets: make up generates .env with random values on the runner.
+# Always uploads results/ and the make check, up, seed and test output as an artifact, even on failure.
+
+name: x86 lab (reduced)
+
+on:
+  push:
+    branches: [ci/x86]
+  workflow_dispatch:
+    inputs:
+      full_models:
+        description: "Also pull qwen3:4b-instruct (2.5 GB; slower, needs the memory)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: iac-workshop
+    env:
+      LITE: "1"
+      FULL_MODELS: ${{ inputs.full_models && 'true' || 'false' }}
+    steps:
+      - name: Host facts
+        run: |
+          uname -m
+          nproc
+          free -g
+          df -h
+          docker version --format 'docker {{.Server.Version}}'
+          docker compose version
+
+      - uses: actions/checkout@v4
+
+      - name: Make the log folder
+        run: mkdir -p results/ci
+
+      - name: Free disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          docker image prune -af >/dev/null || true
+          df -h /
+
+      - name: make check LITE=1
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          make check LITE=1 2>&1 | tee results/ci/check.txt
+
+      - name: Load models (smallest chat model and the embedding model)
+        run: |
+          set -euo pipefail
+          docker volume create roic_ollama >/dev/null
+          docker run -d --rm --name roic-ollama-pull -v roic_ollama:/root/.ollama ollama/ollama:0.40.8 >/dev/null
+          sleep 5
+          models="granite3.3:2b nomic-embed-text"
+          [ "$FULL_MODELS" = true ] && models="$models qwen3:4b-instruct"
+          for m in $models; do docker exec roic-ollama-pull ollama pull "$m" >/dev/null && echo "pulled $m"; done
+          docker exec roic-ollama-pull ollama list | tee results/ci/models.txt
+          docker stop roic-ollama-pull >/dev/null
+          df -h /
+
+      - name: make up LITE=1
+        run: |
+          set -o pipefail
+          make up LITE=1 2>&1 | tee results/ci/up.txt
+
+      - name: Memory after start
+        if: always()
+        run: |
+          { free -m; docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}'; } 2>&1 | tee results/ci/memory.txt
+
+      - name: make seed
+        run: |
+          set -o pipefail
+          make seed 2>&1 | tee results/ci/seed.txt
+
+      - name: make test (team-side gates, then auditor checks)
+        id: gates
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          rc=0
+          make test 2>&1 | tee results/ci/test.txt || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Summary of failures
+        run: |
+          set +e
+          {
+            echo "## x86 lab (reduced path)"
+            echo "runner: $(uname -m), $(nproc) vCPU, $(free -g | awk '/Mem:/{print $2}') GB RAM"
+            echo "make test exit: ${{ steps.gates.outputs.rc }}"
+            echo "PASS lines: $(grep -c '^PASS' results/ci/test.txt)"
+            echo "SKIP lines: $(grep -c '^SKIP' results/ci/test.txt)"
+            echo "FAIL lines:"
+            grep '^FAIL' results/ci/test.txt || echo "  none"
+          } | tee results/ci/summary.txt >> "$GITHUB_STEP_SUMMARY"
+          bash ../.github/scripts/ci-summary.sh results/ci/test.txt "${{ steps.gates.outputs.rc || 'missing' }}" "$FULL_MODELS" \
+            | tee -a results/ci/summary.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: make doctor (diagnose the running lab)
+        run: |
+          set +e
+          make doctor 2>&1 | tee results/ci/doctor.txt
+          rc=${PIPESTATUS[0]}
+          fixes=$(grep '^FIX' results/ci/doctor.txt)
+          if [ "$FULL_MODELS" = true ]; then
+            [ "$rc" = 0 ] && grep -q '^HEALTHY' results/ci/doctor.txt && [ -z "$fixes" ] && { echo "doctor: HEALTHY, as expected"; exit 0; }
+            echo "doctor: expected HEALTHY with all models (exit $rc)"; exit 1
+          fi
+          [ "$rc" != 0 ] && [ "$(printf '%s\n' "$fixes" | grep -c .)" = 1 ] && printf '%s' "$fixes" | grep -q 'models missing: qwen3:4b-instruct' \
+            && { echo "doctor: names only the model this path skips, as expected"; exit 0; }
+          echo "doctor: expected exactly one FIX line, for qwen3:4b-instruct (exit $rc)"; exit 1
+
+      - name: make reinstall LITE=1 (start clean, keep the models)
+        id: reinstall
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          rc=0
+          YES=1 make reinstall LITE=1 2>&1 | tee results/ci/reinstall.txt || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit $rc
+
+      - name: Judge the reinstall run
+        run: |
+          echo "keys recreated: $(grep -c '_KEY=' clients/keys.env)"
+          bash ../.github/scripts/ci-summary.sh results/ci/reinstall.txt "${{ steps.reinstall.outputs.rc || 'missing' }}" "$FULL_MODELS" \
+            | sed 's/^/reinstall: /' | tee results/ci/reinstall-summary.txt
+          exit ${PIPESTATUS[0]}
+
+      - name: Collect container logs
+        if: always()
+        run: |
+          mkdir -p results/ci/containers
+          for c in $(docker ps -a --format '{{.Names}}'); do docker logs --tail 200 "$c" > "results/ci/containers/$c.log" 2>&1; done
+          docker ps -a > results/ci/containers/ps.txt 2>&1 || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x86-lab-logs
+          path: iac-workshop/results/
+          if-no-files-found: warn

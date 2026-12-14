@@ -1,0 +1,8 @@
+## x86 lab (reduced path)
+runner: x86_64, 2 vCPU, 7 GB RAM
+make test exit: 0
+PASS lines: 27
+SKIP lines: 1
+FAIL lines:
+  none
+Full models: ALL CHECKS PASSED.
