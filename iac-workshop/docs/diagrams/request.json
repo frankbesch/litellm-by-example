@@ -1,0 +1,228 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "One governed request through the LiteLLM gateway",
+  "output": "request.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "app",
+   "type": "external",
+   "label": "Team app",
+   "sublabel": "virtual key"
+  },
+  {
+   "id": "gw",
+   "type": "security",
+   "label": "LiteLLM gateway",
+   "sublabel": ":4000"
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "Postgres",
+   "sublabel": "keys, teams, spend"
+  },
+  {
+   "id": "guard",
+   "type": "security",
+   "label": "Guardrails",
+   "sublabel": "content filter"
+  },
+  {
+   "id": "model",
+   "type": "backend",
+   "label": "Ollama",
+   "sublabel": "roic-fast"
+  },
+  {
+   "id": "trace",
+   "type": "cloud",
+   "label": "Langfuse",
+   "sublabel": "traces"
+  }
+ ],
+ "segments": [
+  {
+   "from": 140,
+   "to": 282,
+   "label": "Who is calling"
+  },
+  {
+   "from": 292,
+   "to": 398,
+   "label": "What may go in"
+  },
+  {
+   "from": 408,
+   "to": 470,
+   "label": "The model"
+  },
+  {
+   "from": 480,
+   "to": 630,
+   "label": "What comes out, and who pays"
+  }
+ ],
+ "messages": [
+  {
+   "id": "req",
+   "from": "app",
+   "to": "gw",
+   "y": 176,
+   "label": "POST /chat/completions + key",
+   "variant": "emphasis"
+  },
+  {
+   "id": "lookup",
+   "from": "gw",
+   "to": "db",
+   "y": 204,
+   "label": "key: team, models, budget, rpm",
+   "variant": "security"
+  },
+  {
+   "id": "allowed",
+   "from": "db",
+   "to": "gw",
+   "y": 232,
+   "label": "allowed",
+   "variant": "return",
+   "note": "Else refused: 401 no key, 403 model, 429 rate, 422 budget"
+  },
+  {
+   "id": "pre",
+   "from": "gw",
+   "to": "guard",
+   "y": 316,
+   "label": "pre_call checks",
+   "variant": "security"
+  },
+  {
+   "id": "clean",
+   "from": "guard",
+   "to": "gw",
+   "y": 344,
+   "label": "email masked",
+   "variant": "return",
+   "note": "SSN, card or injection: 400, the model never sees it"
+  },
+  {
+   "id": "call",
+   "from": "gw",
+   "to": "model",
+   "y": 428,
+   "label": "masked prompt",
+   "variant": "emphasis"
+  },
+  {
+   "id": "reply",
+   "from": "model",
+   "to": "gw",
+   "y": 456,
+   "label": "reply",
+   "variant": "return"
+  },
+  {
+   "id": "post",
+   "from": "gw",
+   "to": "guard",
+   "y": 500,
+   "label": "post_call check",
+   "variant": "security"
+  },
+  {
+   "id": "masked",
+   "from": "guard",
+   "to": "gw",
+   "y": 528,
+   "label": "card numbers masked",
+   "variant": "return"
+  },
+  {
+   "id": "resp",
+   "from": "gw",
+   "to": "app",
+   "y": 556,
+   "label": "200 + reply",
+   "variant": "return"
+  },
+  {
+   "id": "spend",
+   "from": "gw",
+   "to": "db",
+   "y": 584,
+   "label": "spend: team, key, tokens, cost",
+   "variant": "dashed"
+  },
+  {
+   "id": "tr",
+   "from": "gw",
+   "to": "trace",
+   "y": 612,
+   "label": "trace",
+   "variant": "dashed"
+  }
+ ],
+ "activations": [
+  {
+   "participant": "gw",
+   "from": 176,
+   "to": 618,
+   "type": "security"
+  },
+  {
+   "participant": "db",
+   "from": 200,
+   "to": 238,
+   "type": "database"
+  },
+  {
+   "participant": "guard",
+   "from": 312,
+   "to": 350,
+   "type": "security"
+  },
+  {
+   "participant": "model",
+   "from": 424,
+   "to": 462,
+   "type": "backend"
+  },
+  {
+   "participant": "guard",
+   "from": 496,
+   "to": 534,
+   "type": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Refused at the door",
+   "items": [
+    "A refused call never reaches a model",
+    "It costs nothing",
+    "The gateway still logs it, with its reason"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Proven by make test",
+   "items": [
+    "22 team-side checks hit each refusal live",
+    "6 auditor checks read the gateway's own spend and trace records"
+   ]
+  },
+  {
+   "dot": "orange",
+   "title": "Tool calls too",
+   "items": [
+    "MCP tool calls take the same path",
+    "Per-team tool grants, a pre_mcp_call filter on arguments, a price per call"
+   ]
+  }
+ ]
+}

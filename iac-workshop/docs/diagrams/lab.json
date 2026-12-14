@@ -58,11 +58,11 @@
    "label": "Ollama",
    "sublabel": "local models, no port",
    "pos": [
-    720,
+    360,
     30
    ],
    "size": [
-    160,
+    150,
     60
    ]
   },
@@ -135,6 +135,20 @@
     190,
     60
    ]
+  },
+  {
+   "id": "presidio",
+   "type": "security",
+   "label": "Presidio",
+   "sublabel": "optional PII check",
+   "pos": [
+    720,
+    30
+   ],
+   "size": [
+    160,
+    60
+   ]
   }
  ],
  "boundaries": [
@@ -151,7 +165,8 @@
    "kind": "security-group",
    "label": "models network: internal, no internet",
    "wraps": [
-    "ollama"
+    "ollama",
+    "presidio"
    ],
    "pad": 16
   },
@@ -220,6 +235,12 @@
    "from": "gateway",
    "to": "langfuse",
    "label": "traces",
+   "variant": "dashed"
+  },
+  {
+   "from": "gateway",
+   "to": "presidio",
+   "label": "PII check, opt-in",
    "variant": "dashed"
   }
  ],

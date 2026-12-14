@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 432" width="1000" height="432" role="img" aria-label="28 of 28 checks pass on a fresh clone" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>28 of 28 checks pass on a fresh clone</title>
+<rect width="1000" height="432" rx="14" fill="#f6f7f9"/>
+<text x="24" y="46" font-size="22" fill="#1b1f24" font-weight="700" text-anchor="start">28 of 28 checks pass</text>
+<text x="24" y="72" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">make test on a fresh clone, 2026-12-14. Each square is one live check; any failure exits nonzero.</text>
+<text x="24" y="126" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G1</text>
+<text x="90" y="126" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">One entry point</text>
+<rect x="250" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="330" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="345" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="370" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="385" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="410" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="425" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="450" y="106" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="465" y="127" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="126" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">network isolation, no key, no entry</text>
+<text x="24" y="178" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G2</text>
+<text x="90" y="178" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">Team rights</text>
+<rect x="250" y="158" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="179" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="158" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="179" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="330" y="158" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="345" y="179" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="178" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">models per team, rate limit</text>
+<text x="24" y="230" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G3</text>
+<text x="90" y="230" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">Agent tools</text>
+<rect x="250" y="210" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="231" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="210" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="231" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="330" y="210" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="345" y="231" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="370" y="210" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="385" y="231" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="410" y="210" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="425" y="231" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="230" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">tool grants per team</text>
+<text x="24" y="282" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G4</text>
+<text x="90" y="282" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">Compliance</text>
+<rect x="250" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="330" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="345" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="370" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="385" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="410" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="425" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="450" y="262" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="465" y="283" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="282" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">block, mask, check, tool args</text>
+<text x="24" y="334" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G5</text>
+<text x="90" y="334" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">Budgets</text>
+<rect x="250" y="314" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="335" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="314" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="335" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="334" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">key and team budgets</text>
+<text x="24" y="386" font-size="13" fill="#57606a" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AUDIT</text>
+<text x="90" y="386" font-size="15" fill="#1b1f24" font-weight="600" text-anchor="start">Auditor</text>
+<rect x="250" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="265" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="290" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="305" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="330" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="345" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="370" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="385" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="410" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="425" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<rect x="450" y="366" width="30" height="30" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="465" y="387" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">✓</text>
+<text x="510" y="386" font-size="13" fill="#57606a" font-weight="500" text-anchor="start">the gateway's own spend and trace records</text>
+</svg>
