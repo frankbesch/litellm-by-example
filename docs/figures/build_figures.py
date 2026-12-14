@@ -213,8 +213,10 @@ def checks(t, log):
         b.append(text(90, y + 26, name, 15, t["ink"], 600))
         for k, r in enumerate(res):
             ok = r == "PASS"
-            b.append(box(250 + k * 40, y + 6, 30, 30, t["okbg"] if ok else t["badbg"], t["ok"] if ok else t["bad"], r=6, sw=1.5))
-            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, t["ink"], 700, "middle"))
+            # A pass is a green tick in a green outline on the plain card: a green wash under green text
+            # falls below 4.5:1 in the dark theme, so the box stays card.
+            b.append(box(250 + k * 40, y + 6, 30, 30, t["card"] if ok else t["badbg"], t["ok"] if ok else t["bad"], r=6, sw=1.5))
+            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, t["ok"] if ok else t["ink"], 700, "middle"))
         b.append(text(250 + 6 * 40 + 20, y + 26, what, 13, t["ink2"], 500))
     return svg(W, H, "\n".join(b), t, f"{passed} of {total} checks pass on a fresh clone")
 
