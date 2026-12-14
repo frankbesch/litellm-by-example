@@ -5,6 +5,7 @@
   "card": "#F8F9F8",
   "tint": "#E2E8E5",
   "rule": "#CDD3CF",
+  "rule2": "#DCE1DD",
   "ink": "#152428",
   "ink2": "#466065",
   "accent": "#015353",
@@ -12,6 +13,9 @@
   "m1": "#055746",
   "m2": "#6D49A1",
   "risk": "#86271B",
+  "strategy": "#4E6D44",
+  "data": "#5B646F",
+  "governance": "#855E05",
   "font-sans-web": "\"Atkinson Hyperlegible Next\", \"Avenir Next\", \"Helvetica Neue\", system-ui, sans-serif",
   "font-mono": "\"IBM Plex Mono\", \"JetBrains Mono\", Menlo, monospace"
  },
@@ -20,6 +24,7 @@
   "card": "#1E2526",
   "tint": "#181F20",
   "rule": "#333C3E",
+  "rule2": "#242C2E",
   "ink": "#DCEBEB",
   "ink2": "#9FBABC",
   "accent": "#61E0D0",
@@ -27,6 +32,9 @@
   "m1": "#3CA087",
   "m2": "#948ED8",
   "risk": "#C97564",
+  "strategy": "#90E1A1",
+  "data": "#9AA4BE",
+  "governance": "#F0BF55",
   "font-sans-web": "\"Atkinson Hyperlegible Next\", \"Avenir Next\", \"Helvetica Neue\", system-ui, sans-serif",
   "font-mono": "\"IBM Plex Mono\", \"JetBrains Mono\", Menlo, monospace"
  }

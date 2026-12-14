@@ -14,7 +14,8 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TOKENS_JSON = HERE / "quoin_tokens.json"   # Quoin v3 colour and type tokens, copied verbatim by --sync
-ROLES = ("paper", "card", "tint", "rule", "ink", "ink2", "accent", "ai", "m1", "m2", "risk", "font-sans-web", "font-mono")
+ROLES = ("paper", "card", "tint", "rule", "rule2", "ink", "ink2", "accent", "ai", "m1", "m2", "risk",
+         "strategy", "data", "governance", "font-sans-web", "font-mono")
 WASH = {"light": 0.10, "dark": 0.16}         # fill-opacity of a pigment wash over the card
 
 
@@ -213,7 +214,7 @@ def checks(t, log):
         for k, r in enumerate(res):
             ok = r == "PASS"
             b.append(box(250 + k * 40, y + 6, 30, 30, t["okbg"] if ok else t["badbg"], t["ok"] if ok else t["bad"], r=6, sw=1.5))
-            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, t["ok"] if ok else t["bad"], 700, "middle"))
+            b.append(text(250 + k * 40 + 15, y + 27, "✓" if ok else "✕", 15, t["ink"], 700, "middle"))
         b.append(text(250 + 6 * 40 + 20, y + 26, what, 13, t["ink2"], 500))
     return svg(W, H, "\n".join(b), t, f"{passed} of {total} checks pass on a fresh clone")
 
