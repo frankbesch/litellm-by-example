@@ -2,7 +2,7 @@
 """Build the README figures as light and dark SVGs.
 
 Run: python3 docs/figures/build_figures.py
-Colours and fonts are Quoin v3 tokens in quoin_tokens.json; refresh them with
+Colors and fonts are Quoin v3 tokens in quoin_tokens.json; refresh them with
   python3 docs/figures/build_figures.py --sync <path to quoin/dist/quoin_tokens.py>
 Writes docs/figures/<name>-light.svg and <name>-dark.svg. The facts come from
 iac-workshop/scripts/seed.py (teams), iac-workshop/scripts/steps.py (steps) and a
@@ -13,7 +13,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-TOKENS_JSON = HERE / "quoin_tokens.json"   # Quoin v3 colour and type tokens, copied verbatim by --sync
+TOKENS_JSON = HERE / "quoin_tokens.json"   # Quoin v3 color and type tokens, copied verbatim by --sync
 ROLES = ("paper", "card", "tint", "rule", "rule2", "ink", "ink2", "accent", "ai", "m1", "m2", "risk",
          "strategy", "data", "governance", "font-sans-web", "font-mono")
 WASH = {"light": 0.10, "dark": 0.16}         # fill-opacity of a pigment wash over the card

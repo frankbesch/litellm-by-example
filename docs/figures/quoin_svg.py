@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Flatten exported diagram SVGs to Quoin colours, and gate every README SVG.
+"""Flatten exported diagram SVGs to Quoin colors, and gate every README SVG.
 
   python3 docs/figures/quoin_svg.py flatten <file-light.svg|file-dark.svg> ...
   python3 docs/figures/quoin_svg.py check   <svg> ...
 
 flatten: opens each SVG in headless Chrome, writes every element's drawn
-colours, strokes and type onto the element, then drops the stylesheets
-except @font-face. Archify's unused preset colours disappear with them.
-A grey that is not a Quoin token (Archify's mixed 'external' tone) becomes
-ink2; any other stray colour stops the run. Each snap is printed.
+colors, strokes and type onto the element, then drops the stylesheets
+except @font-face. Archify's unused preset colors disappear with them.
+A gray that is not a Quoin token (Archify's mixed 'external' tone) becomes
+ink2; any other stray color stops the run. Each snap is printed.
 
-check: every colour in the file must be an exact Quoin token for its theme
+check: every color in the file must be an exact Quoin token for its theme
 (-light or -dark in the name), and every text label must reach 4.5:1
 against what is drawn behind it. Exits nonzero on any failure.
 
@@ -182,11 +182,11 @@ def run_in_chrome(svg_text, mode, paper):
 
 
 def snap_target(h, theme):
-    """A grey that is not a token (Archify's mixed 'external' tone) becomes ink2. Any other stray colour stops the run."""
+    """A gray that is not a token (Archify's mixed 'external' tone) becomes ink2. Any other stray color stops the run."""
     c = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
     if max(c) - min(c) <= 40:
         return TOKENS[theme]["ink2"].upper()
-    sys.exit(f"non-token colour {h} is not a grey; add a rule for it before flattening")
+    sys.exit(f"non-token color {h} is not a gray; add a rule for it before flattening")
 
 
 def flatten(path):
@@ -216,7 +216,7 @@ def check(path):
     worst = min((r["ratio"] for r in rows), default=None)
     ok = bool(rows) and not bad_hex and not bad_fn and not low
     print(f"{'PASS' if ok else 'FAIL'} {path.name}: {len(rows)} labels, lowest {worst}:1"
-          + (f"; non-token {bad_hex}" if bad_hex else "") + (f"; colour functions {bad_fn[:4]}" if bad_fn else "")
+          + (f"; non-token {bad_hex}" if bad_hex else "") + (f"; color functions {bad_fn[:4]}" if bad_fn else "")
           + (f"; below {MIN_TEXT}: {low[:6]}" if low else ""))
     return ok
 
