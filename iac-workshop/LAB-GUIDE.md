@@ -243,6 +243,22 @@ Expect `HTTP 400` for the compact form and `HTTP 200` for the spaced one. Patter
 
 **Trade-off to discuss.** This lab stores each prompt as the model received it (`store_prompts_in_spend_logs: true`). That is useful for audit, but it is also a store of user text. **Blocked does not mean not stored:** a refused prompt never reaches a model, but the gateway records the refused request, unmasked, as a failure, in Langfuse and in its spend log. ROIC's compliance team decides retention and who may read those logs.
 
+**Who else can read it: anyone who holds the key.** *(Draft for LiteLLM v1.113.5. Not run on that version yet.)* Since LiteLLM 1.112, a team key can read its own
+history at `/spend/logs`, stored prompts and replies included. This lab gives each team one key. So everyone on the team can read what
+everyone else on the team asked. Predict first: Alice and Bob share a key, and a third person holds another team's key. Who can read Alice's prompt?
+
+```bash
+python3 scripts/own_history.py
+```
+
+- **Bob can.** He sees the prompt as the model received it, so the email address is masked. On v1.113.2 we measured exactly this.
+- **The other team cannot.** It gets HTTP 403 when it asks for another key's rows.
+- **Look at the SSN answer.** The blocked prompt is stored unmasked, as you just read. The script shows whether Bob can read that too.
+
+The per-person header tells Finance who spent what. It does not keep one person's prompts from a teammate. To separate people,
+give each person or agent a key of their own. To keep no prompts at all, set `store_prompts_in_spend_logs: false`. That also takes away the
+auditor's proof of what the model saw, so it is a choice for the compliance team.
+
 **If it fails.** If `lookup.py` says "no spend-log row yet", spend logs are written in batches. Wait 10 seconds and retry.
 
 **Your turn.** Type anything, and try to get sensitive data past the gateway:
