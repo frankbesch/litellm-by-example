@@ -213,14 +213,14 @@
    "title": "Proven by make test",
    "items": [
     "22 team-side checks hit each refusal live",
-    "6 auditor checks read the gateway's own spend and trace records"
+    "6 auditor checks read spend, trace and team records"
    ]
   },
   {
    "dot": "orange",
    "title": "Tool calls too",
    "items": [
-    "MCP tool calls take the same path",
+    "MCP tool calls go through the same gateway",
     "Per-team tool grants, a pre_mcp_call filter on arguments, a price per call"
    ]
   }

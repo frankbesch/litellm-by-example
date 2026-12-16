@@ -57,5 +57,5 @@
 <rect x="850" y="240" width="120" height="56" rx="10" fill="#948ED8" fill-opacity="0.16" stroke="#948ED8" stroke-width="1.5"/>
 <text x="910" y="273" font-size="13" fill="#DCEBEB" font-weight="600" text-anchor="middle">tool servers</text>
 <path d="M810,268 L848,268" stroke="#948ED8" stroke-width="2" fill="none" marker-end="url(#a-tool)"/>
-<text x="530" y="388" font-size="13" fill="#3CA087" font-weight="600" text-anchor="start">One URL, one rule set, every call checked and priced.</text>
+<text x="530" y="388" font-size="13" fill="#3CA087" font-weight="600" text-anchor="start">One URL, one rule set, and spend recorded per team.</text>
 </svg>

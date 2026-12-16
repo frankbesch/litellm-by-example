@@ -141,7 +141,7 @@ def before_after(t):
         b.append(box(850, y, 120, 56, bg, fg))
         b.append(text(910, y + 33, name, 13, t["ink"], 600, "middle"))
         b.append(line(gx + gw, y + 28, 848, y + 28, fg, "a-model" if fg == t["model"] else "a-tool", sw=2))
-    b.append(text(530, 388, "One URL, one rule set, every call checked and priced.", 13, t["ok"], 600))
+    b.append(text(530, 388, "One URL, one rule set, and spend recorded per team.", 13, t["ok"], 600))
     return svg(W, H, "\n".join(b), t, "Without a gateway, each team wires its own endpoints; with LiteLLM, every call goes through one governed gateway")
 
 
@@ -174,7 +174,7 @@ def teams(t):
         b.append(text(x + 20, y0 + 26, budget, 22, t["ink"], 700))
         b.append(text(x + 170, y0, "Requests per minute", 12, t["ink2"], 600))
         b.append(text(x + 170, y0 + 26, str(rpm), 22, t["ink"], 700))
-        b.append(text(x + 20, y0 + 62, "MCP tools", 12, t["ink2"], 600))
+        b.append(text(x + 20, y0 + 62, "MCP tool servers", 12, t["ink2"], 600))
         cx = x + 20
         for tool in tools:
             s, w = chip(cx, y0 + 70, tool, t["ink"], t["toolbg"], 12, mono=True, stroke=t["tool"])
@@ -189,7 +189,7 @@ GROUPS = [("G1", "One entry point", "network isolation, no key, no entry"),
           ("G3", "Agent tools", "tool grants per team"),
           ("G4", "Compliance", "block, mask, check, tool args"),
           ("G5", "Budgets", "key and team budgets"),
-          ("AUDIT", "Auditor", "the gateway's own spend and trace records")]
+          ("AUDIT", "Auditor", "spend records, a trace, team settings")]
 
 
 def checks(t, log):
@@ -258,7 +258,7 @@ def steps_fig(t):
         for k, ln in enumerate(wrap(title, 15)):
             b.append(text(cx, y + 48 + k * 18, ln, 13, t["ink"], 600, "middle"))
         b.append(text(cx, y + 48 + 3 * 18 + 22, owner, 12, t["ink2"], 500, "middle"))
-    b.append(text(40, 26, "The workshop: eight steps, each with a live proof", 15, t["ink"], 700))
+    b.append(text(40, 26, "The workshop: eight steps. Seven run live; step 6 is a plan.", 15, t["ink"], 700))
     return svg(W, H, "\n".join(b), t, "The eight workshop steps and who owns each")
 
 
