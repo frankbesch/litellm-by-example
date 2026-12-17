@@ -17,7 +17,7 @@ Rows tagged **[lab]** come from this repo, or from LiteLLM v1.106.6 source read 
 | LiteLLM UI and API on `127.0.0.1:4000` | Ingress with authentication, for example oauth2-proxy in front of the UI. | Add an auth layer in front of the UI. Keep virtual keys on the API. | Infra lead, security |
 | Ollama on CPU, three small Apache 2.0 models | A GPU model-serving layer with OpenAI-compatible endpoints: confirm. | Change `api_base`, the model string (often `openai/` plus the model name), and the API key. Agents need a tool-calling model and at least one free GPU. | Platform team, model owner |
 | Assumed rate card in `config.yaml` | Input and output cost per 1M tokens, set per model in LiteLLM Model Settings. | Replace my assumed prices with ROIC's own: convert its internal cost per GPU-hour into per-million-token input and output prices, using throughput measured on ROIC's GPUs ([docs/showback.md, section 2](showback.md#2-the-rate-card-where-the-labs-prices-come-from-and-where-roics-should)). | Finance, platform team |
-| LiteLLM container, v1.106.6, my `config.yaml` | LiteLLM installed by the platform team (for example as a Helm chart) or bundled with the platform: confirm. | If the platform bundles LiteLLM, config changes may be lost on upgrade, and my file-based config may not carry over: confirm. | Platform team |
+| LiteLLM container, v1.113.5, my `config.yaml` | LiteLLM installed by the platform team (for example as a Helm chart) or bundled with the platform: confirm. | If the platform bundles LiteLLM, config changes may be lost on upgrade, and my file-based config may not carry over: confirm. | Platform team |
 | Postgres 16 container for keys, spend, budgets | A managed or operator-run Postgres holds keys, usage logs, and budgets: confirm. | HA, backup, and retention become platform questions. | Infra lead |
 | Langfuse 4.63.0 (with its own ClickHouse, Redis, MinIO, Postgres) | Deployed as a Helm chart, as a customer-managed app: confirm. | Langfuse becomes a customer-imported app. Its version and support are the customer's. | Infra lead |
 | `LITELLM_MASTER_KEY` and salt key in `.env` (git-ignored) | Secrets management. | Move keys out of plain values files into the cluster secret store: confirm. | Security |
@@ -48,7 +48,7 @@ Rows tagged **[lab]** come from this repo, or from LiteLLM v1.106.6 source read 
 | Verified (lab or source text) | Confirm with the customer's platform release |
 |---|---|
 | Lab: a team container cannot reach models or tools except through the gateway (`make test`, G1). | Which Kubernetes network policies replace the Docker networks. |
-| Lab: teams, keys, budgets, rate limits, and MCP grants work in LiteLLM v1.106.6. | The LiteLLM version the platform runs. |
+| Lab: teams, keys, budgets, rate limits, and MCP grants work in LiteLLM v1.113.5. | The LiteLLM version the platform runs. |
 | Lab: content filter modes and actions in this lab's config. | Which guardrail features the open-source edition limits. |
 | Lab: MCP cost per tool call; spend shows under Usage. | Whether spend reports ROIC needs are Enterprise-only. |
 | Lab: a model registers in LiteLLM with API base, key, and token prices (`roic-fast-openai`). | Which models and GPUs ROIC has. |

@@ -6,6 +6,10 @@ Keys stay as variables ($APP_DEV_KEY ...). They are loaded from clients/keys.env
 """
 
 GW = "http://127.0.0.1:4000"
+# Compose project name, set once in project.env. Containers are named <project>-<service>-1.
+PROJECT = __import__("os").environ.get("ROIC_PROJECT") or next(
+    l.split("=", 1)[1].strip() for l in (__import__("pathlib").Path(__file__).resolve().parent.parent / "project.env")
+    .read_text().splitlines() if l.startswith("ROIC_PROJECT "))
 OUTCOME = ("By the end, ROIC's platform team can stand this up, prove every control with a test, "
            "and see the tests fail when we break a control on purpose.")
 CURL_CHAT = ("curl -s --max-time 60 {flags}$GW/v1/chat/completions -H \"Authorization: Bearer ${key}\" "
@@ -108,13 +112,13 @@ STEPS = [
             {"id": "1c", "more": [('Platform landing plan: networks', '/files/platform-landing.md')], "tone": "red", "what": "from the client container, tries the model server and the ticket server directly", "title": "Bypass the gateway: not found by name",
              "before": "From the client container, which plays a team machine, this tries to reach the model server and the ticket tool server directly, skipping the gateway; watch both lines: UNREACHABLE means the team machine cannot even find the server by its name.",
              "predict": 'Can a team machine reach the model or tool servers directly?', "stage": "platform",
-             "cmd": "docker exec -w /work roic-client-1 python probe.py ollama 11434"
-                    " && docker exec -w /work roic-client-1 python probe.py mcp-tickets 8000",
+             "cmd": f"docker exec -w /work {PROJECT}-client-1 python probe.py ollama 11434"
+                    f" && docker exec -w /work {PROJECT}-client-1 python probe.py mcp-tickets 8000",
              "config": [("compose.yaml", "  ollama:\n", 9)],
-             "proof": r"ollama:11434\s+UNREACHABLE",
-             "require": [r"mcp-tickets:8000\s+UNREACHABLE"],
+             "proof": r"ollama:11434\s+UNREACHABLE \(name not resolvable",
+             "require": [r"mcp-tickets:8000\s+UNREACHABLE \(name not resolvable"],
              "expect": "from a team machine, neither the model server nor the ticket tool server can be found by name.",
-             "notes": ["Runs inside roic-client-1; both probes print UNREACHABLE (name lookup fails).",
+             "notes": [f"Runs inside {PROJECT}-client-1; both probes print UNREACHABLE (name lookup fails).",
                        "Config pane: the ollama service; its networks: [models] line is compose.yaml line 84, just below the pane. The client is on edge only (line 114); litellm joins both.",
                        "make test (Step 7) repeats the probe by IP. Admins of the Docker host are out of scope."],
              "boundary": "This checks two servers, by name, from one team machine. Step 7's tests also try both by IP address, and neither connects. "
@@ -215,14 +219,14 @@ STEPS = [
              "before": 'This runs a small agent with the ops key and asks it about payroll; watch the second line that starts with [gateway]: the tools the gateway allows this key.',
              "onplatform": "On the platform: each real tool is registered in LiteLLM as an MCP server, with a list of allowed tools and a price per call.",
              "predict": 'Which tools does the gateway hand the ops agent?', "stage": "tool-gate",
-             "cmd": "docker exec -w /work roic-client-1 python agent.py OPS_AUTOMATION_KEY"
+             "cmd": f"docker exec -w /work {PROJECT}-client-1 python agent.py OPS_AUTOMATION_KEY"
                     " \"Is payroll healthy? If not, what ticket covers it?\"",
              "config": [("litellm/config.yaml", "mcp_servers:", 9)],
              "proof": r"\[gateway\] tools allowed for OPS_AUTOMATION_KEY: .*roic_tickets",
              "require": [r"^\[tool call \d+\] roic_\w+-\w+\(", r"^\[tool result\] (?!\{\"error\")\S",
                          r"^\[answer\] \S"],
              "expect": "the gateway's list of tools for the ops key, tickets among them, then the agent's tool call, its result and its answer below it.",
-             "notes": ["Agent runs in roic-client-1 with the ops key; the second [gateway] line lists granted tools.",
+             "notes": [f"Agent runs in {PROJECT}-client-1 with the ops key; the second [gateway] line lists granted tools.",
                        "Config pane: mcp_servers block and the per-call tool price. Team grants are not in this file: scripts/seed.py lines 13-15.",
                        "Answer text varies; the grant does not. Per-call tool charges appear in 5a."],
              "boundary": "The answer text varies run to run; the tool grant does not. This output is the agent's own; the gateway's record of each tool call is in Step 5's showback.",
@@ -232,7 +236,7 @@ STEPS = [
              "before": "This runs the same agent code with app dev's key and asks about a ticket; watch the second [gateway] line: one tool only, docs search.",
              "cut": True,   # folded into 3c, which shows the refusal
              "predict": "Same code, app dev's key: which tools does the agent get?", "stage": "tool-gate",
-             "cmd": "docker exec -w /work roic-client-1 python agent.py APP_DEV_KEY \"What is the status of ticket INC-1043?\"",
+             "cmd": "docker exec -w /work " + PROJECT + "-client-1 python agent.py APP_DEV_KEY \"What is the status of ticket INC-1043?\"",
              "config": [("scripts/seed.py", "\"app-dev\":", 1)],
              "proof": r"\[gateway\] tools allowed for APP_DEV_KEY: \['roic_docs-search_docs'\]", "appdev": True,
              "expect": "the same code, with app dev's key, got only the docs tool.",
@@ -245,7 +249,7 @@ STEPS = [
              "before": "This calls the ticket tool server through the gateway, first with the ops key, then with app dev's key; watch the second line: HTTP 403, with the gateway's reason.",
              "predict": 'Same ticket endpoint: what happens to ops, and to app dev?', "stage": "tool-gate",
              "cmd": "for k in OPS_AUTOMATION_KEY APP_DEV_KEY; do"
-                    " docker exec -w /work roic-client-1 python mcp_probe.py $k roic_tickets; done",
+                    " docker exec -w /work " + PROJECT + "-client-1 python mcp_probe.py $k roic_tickets; done",
              "config": [("litellm/config.yaml", "  roic_tickets:", 8)],
              "proof": r"APP_DEV_KEY\s+-> roic_tickets: HTTP 403",
              "require": [r"OPS_AUTOMATION_KEY\s+-> roic_tickets: HTTP 200"],
@@ -259,7 +263,7 @@ STEPS = [
              "cut": True,   # cut for time: Step 5's showback shows the same ticket-tool charge
              "before": "This makes one ticket lookup with the ops key, then finds that call in the spend log, the gateway's record of every call and its cost; watch the last line: one call, $0.005, and MATCH.",
              "predict": 'One ticket lookup: who is charged, and does it reconcile?', "stage": "tool-gate",
-             "cmd": "T=$(date -u +%Y-%m-%dT%H:%M:%SZ) && docker exec -w /work roic-client-1 python tool_call.py OPS_AUTOMATION_KEY"
+             "cmd": "T=$(date -u +%Y-%m-%dT%H:%M:%SZ) && docker exec -w /work " + PROJECT + "-client-1 python tool_call.py OPS_AUTOMATION_KEY"
                     " roic_tickets-get_ticket '{\"ticket_id\": \"INC-1042\"}' && for i in 1 2 3 4 5; do sleep 4;"
                     " python3 scripts/showback.py --since \"$T\" | grep 'roic_tickets/get_ticket' && break; done",
              "config": [("litellm/config.yaml", "  roic_tickets:", 8)],
@@ -464,7 +468,7 @@ STEPS = [
 # The stand-in rows shorten docs/platform-landing.md section 1 (gateway, networks, models, teams, replicas) and keep its "confirm" markers.
 STANDIN_HEAD = ("Piece", "On this laptop", "On the private AI platform", "What changes")
 STANDIN = [
-    ("Gateway", "LiteLLM v1.106.6 in one container, set by a config file",
+    ("Gateway", "LiteLLM v1.113.5 in one container, set by a config file",
      "LiteLLM, installed by the platform team or bundled with the platform",
      "Same software. Whether the config file carries over: confirm."),
     ("Networks", "Docker networks: edge, models, tools",

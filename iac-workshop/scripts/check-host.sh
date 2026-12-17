@@ -4,6 +4,7 @@
 # LITE=1 checks for the light stack (no Langfuse). The Makefile sets DOCKER_HOST and COMPOSE the same way as `make up`.
 cd "$(dirname "$0")/.."
 fix=0
+[ -n "${ROIC_PROJECT:-}" ] || ROIC_PROJECT=$(sed -n 's/^ROIC_PROJECT ?= *//p' project.env)   # compose project name (project.env)
 pass() { printf 'PASS  %s\n' "$1"; }
 warn() { printf 'WARN  %s\n' "$1"; }
 bad()  { printf 'FIX   %s\n' "$1"; fix=1; }
@@ -88,7 +89,7 @@ ports="4000 3001 4100"; [ "${LITE:-0}" = 1 ] || ports="$ports 3000"
 for p in $ports; do
   if python3 -c "import socket,sys; s=socket.socket(); s.settimeout(1); sys.exit(0 if s.connect_ex(('127.0.0.1',$p)) else 1)"; then
     pass "port $p free"
-  elif docker ps --filter "publish=$p" --format '{{.Names}}' | grep -q '^roic-'; then
+  elif [ -n "$(docker ps -q --filter "publish=$p" --filter "label=com.docker.compose.project=$ROIC_PROJECT")" ]; then
     pass "port $p used by this workshop's own container"
   elif [ "$p" = 4100 ] && curl -s -m 2 http://127.0.0.1:4100/ | grep -q 'ROIC workshop console'; then
     pass "port 4100 used by this workshop's own console"

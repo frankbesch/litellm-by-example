@@ -8,6 +8,7 @@ Laptop lab, not production.
 
 - **Version 1.4 (2026-11-16).** All 28 checks pass on this code (macOS, 2026-11-16): [log](results/2026-11-16/gates-181152.log). An optional Presidio PII guardrail was added later, off by default; later gate logs are in [results/](results/), including red runs.
 - **2026-12-14, fresh clone of this repo (macOS, Colima):** `make check`, `models`, `up`, `seed` and `test` all pass, 22 of 22 and 6 of 6 (the models were already in Docker, so nothing downloaded): [log](results/2026-12-14/gates-152042.log).
+- **2026-12-17, LiteLLM v1.113.5 (macOS, Colima, fresh databases):** 22 of 22 and 6 of 6 ([log](results/2026-12-17/gates-075057.log)); every workshop step, break and repair included ([log](results/2026-12-17/preflight-v1.113.5.log)). Not tested: upgrading a lab that already holds v1.106.6 data. Run `make reset` first.
 - **Scope:** one laptop, local models, synthetic data. Not production.
 
 Tested on macOS (Apple silicon, Colima, full stack: every workshop step and all 28 checks on an earlier version of the code, [results](results/2026-11-13/laptop-full/)), on x86 Linux (a GitHub-hosted runner with 2 vCPU and 7 GB, light mode: 22 of 22 and 5 of 5, [results/2026-11-13/x86-light](results/2026-11-13/x86-light/README.md)), and on Windows 11 with WSL2 and Docker Desktop (a fresh Azure VM, full stack: 22 of 22 and 6 of 6, [results/2026-11-13/windows-wsl2](results/2026-11-13/windows-wsl2/README.md)). Images are multi-arch (amd64 and arm64). Docker Desktop on macOS is untested.

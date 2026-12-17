@@ -1,0 +1,30 @@
+# Versions recorded 2026-12-17T13:39:15Z by scripts/record-versions.sh
+# docker server 29.5.2, client 29.9.1
+
+## Containers (project roic1135): name | image as configured | image ID | repo digest
+roic1135-clickhouse-1 | docker.io/clickhouse/clickhouse-server:26.3.62.3 | sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a | clickhouse/clickhouse-server@sha256:de3e47c64078aa196dae2349e048fc98ba81947f651f5c20e06e46baea8ae40a
+roic1135-client-1 | roic-mcp:local | sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e | roic-mcp@sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e
+roic1135-langfuse-web-1 | docker.langfuse.com/langfuse/langfuse:4.63.0 | sha256:67f48d12a190e4ad585249c75ae1ce172b449de3dbbe7486b8179cd28e21408e | docker.langfuse.com/langfuse/langfuse@sha256:67f48d12a190e4ad585249c75ae1ce172b449de3dbbe7486b8179cd28e21408e
+roic1135-langfuse-worker-1 | docker.langfuse.com/langfuse/langfuse-worker:4.63.0 | sha256:ca32a8fb2a214c7b5f42dd9c540c8072e41db659cb621f317911ce695ad6bca2 | docker.langfuse.com/langfuse/langfuse-worker@sha256:ca32a8fb2a214c7b5f42dd9c540c8072e41db659cb621f317911ce695ad6bca2
+roic1135-litellm-1 | docker.litellm.ai/berriai/litellm:v1.113.5@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759 | sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759 | docker.litellm.ai/berriai/litellm@sha256:929120feb76d45552a9514f1b22a30a18d1ba1fbd0518a70dae63be5dc956759
+roic1135-litellm-db-1 | docker.io/postgres:16@sha256:5db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a | sha256:5db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a | postgres@sha256:5db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a
+roic1135-mcp-docs-1 | roic-mcp:local | sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e | roic-mcp@sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e
+roic1135-mcp-status-1 | roic-mcp:local | sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e | roic-mcp@sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e
+roic1135-mcp-tickets-1 | roic-mcp:local | sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e | roic-mcp@sha256:bd368e29dc29b962822c28271a38b0efd4fb1eb087e50fb93ef55a83e5c2f46e
+roic1135-minio-1 | cgr.dev/chainguard/minio:latest@sha256:3c60a2a8c4d33409a9bc7a623a7fcbfb4605adc3d89422d2f53b3f673a6e5597 | sha256:3c60a2a8c4d33409a9bc7a623a7fcbfb4605adc3d89422d2f53b3f673a6e5597 | cgr.dev/chainguard/minio@sha256:3c60a2a8c4d33409a9bc7a623a7fcbfb4605adc3d89422d2f53b3f673a6e5597
+roic1135-ollama-1 | ollama/ollama:0.40.8 | sha256:2b8eecdb85aa6ea67c381c8ecffec04b2658496cf2821a8f88b0485bdff198e8 | ollama/ollama@sha256:2b8eecdb85aa6ea67c381c8ecffec04b2658496cf2821a8f88b0485bdff198e8
+roic1135-postgres-1 | docker.io/postgres:17@sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1 | sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1 | postgres@sha256:3b0cda93be7c8dba2ed484d19393d93845dc3dafb88973e248ba8e6d99d784e1
+roic1135-presidio-analyzer-1 | mcr.microsoft.com/presidio-analyzer:latest | sha256:286e3fa7f3a7426e775e8564fe1870f1ba8f999d3ab8bbb8cc46a44355d9d6e9 | mcr.microsoft.com/presidio-analyzer@sha256:286e3fa7f3a7426e775e8564fe1870f1ba8f999d3ab8bbb8cc46a44355d9d6e9
+roic1135-presidio-anonymizer-1 | mcr.microsoft.com/presidio-anonymizer:latest | sha256:a10a12a2a613d13cf29d3ad3641e3258444dd8c90403dd644a0a114c472c2483 | mcr.microsoft.com/presidio-anonymizer@sha256:a10a12a2a613d13cf29d3ad3641e3258444dd8c90403dd644a0a114c472c2483
+roic1135-redis-1 | docker.io/redis:7@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5 | sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5 | redis@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+
+## Ollama models (docker exec roic1135-ollama-1 ollama list)
+NAME                       ID              SIZE      MODIFIED     
+kev:4b-q4_K_M-ctx4096      d47287801f60    2.7 GB    43 hours ago    
+kev:4b-q4_K_M              818b6cdb957c    2.7 GB    43 hours ago    
+nomic-embed-text:latest    0a109f422b47    274 MB    2 days ago      
+granite3.3:2b              07bd1f170855    1.5 GB    2 days ago      
+qwen3:4b-instruct          0edcdef34593    2.5 GB    2 days ago      
+
+## License status (GET /health/license)
+{"has_license":false,"license_type":"community","expiration_date":null,"allowed_features":[],"limits":{"max_users":null,"max_teams":null}}

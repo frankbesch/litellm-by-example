@@ -13,6 +13,7 @@ Usage:
 
 Reconcile rules (one per row):
   model row     prompt_tokens x input price + completion_tokens x output price (config.yaml, by model_group)
+  routed call   same, at the price of the model that answered (the row names a router, such as roic-auto)
   MCP tool call default_cost_per_query of the tool's MCP server (config.yaml)
   list_tools    not priced: 0
   failed call   not charged: 0
@@ -34,7 +35,7 @@ from decimal import Decimal
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GW = os.environ.get("LITELLM_URL", "http://127.0.0.1:4000").rstrip("/")
 CONFIG = ROOT / "litellm" / "config.yaml"
-MCP_CALL_TYPES = ("call_mcp_tool", "list_mcp_tools")  # same set LiteLLM v1.106.6 uses for span_type=mcp
+MCP_CALL_TYPES = ("call_mcp_tool", "list_mcp_tools")  # same set LiteLLM uses for MCP rows (litellm/types/utils.py)
 TOLERANCE = Decimal("0.000000001")  # $1e-9: float rounding in the log, far below one token at any listed price
 ZERO = Decimal(0)
 
@@ -63,7 +64,8 @@ def get(path, params=None):
 
 
 def load_rate_card(path=CONFIG):
-    """Return ({model_group: (input_price, output_price)}, {mcp_server: cost_per_query}) as Decimals.
+    """Return ({name: (input_price, output_price)}, {mcp_server: cost_per_query}) as Decimals. A model is listed under its
+    team-facing name (roic-fast) and under the name a routed row carries (ollama_chat/granite3.3:2b).
     Uses PyYAML when present; otherwise a minimal line parser for the keys this config uses."""
     text = path.read_text()
     models, servers = {}, {}
@@ -77,6 +79,7 @@ def load_rate_card(path=CONFIG):
             p = m.get("litellm_params") or {}
             models[m["model_name"]] = (Decimal(str(p.get("input_cost_per_token", 0))),
                                        Decimal(str(p.get("output_cost_per_token", 0))))
+            models.setdefault(p.get("model"), models[m["model_name"]])
         for name, s in (doc.get("mcp_servers") or {}).items():
             cost = (((s or {}).get("mcp_info") or {}).get("mcp_server_cost_info") or {}).get("default_cost_per_query")
             if cost is not None:
@@ -96,6 +99,10 @@ def load_rate_card(path=CONFIG):
             if m:
                 model = m.group(1)
                 models[model] = [ZERO, ZERO]
+                continue
+            m = re.match(r"^\s*model:\s*(\S+)", line)
+            if m and model:
+                models.setdefault(m.group(1), models[model])    # the same list, so it gets the prices read below
                 continue
             m = re.match(r"^\s*(input|output)_cost_per_token:\s*([0-9.eE+-]+)", line)
             if m and model:
@@ -180,6 +187,7 @@ def describe(r):
         "key_hash": r.get("api_key") or "",
         "end_user": r.get("end_user") or "(API key only)",
         "item": item,
+        "answered_by": r.get("model") or "",
         "prompt_tokens": int(r.get("prompt_tokens") or 0),
         "completion_tokens": int(r.get("completion_tokens") or 0),
         "model_cost": spend - tool_usage,
@@ -199,10 +207,12 @@ def expected_cost(d, models, servers):
         if server not in servers:
             return None, f"no default_cost_per_query for MCP server {server!r} in config.yaml"
         return servers[server], f"1 call x ${servers[server]:f} ({server} default_cost_per_query)"
-    if d["item"] not in models:
+    name = d["item"] if d["item"] in models else d["answered_by"]
+    if name not in models:
         return None, f"no price for model {d['item']!r} in config.yaml"
-    pin, pout = models[d["item"]]
+    pin, pout = models[name]
     return (d["prompt_tokens"] * pin + d["completion_tokens"] * pout,
+            (f"routed to {name}: " if name != d["item"] else "") +
             f"{d['prompt_tokens']} in x ${per_million(pin)}/M + {d['completion_tokens']} out x ${per_million(pout)}/M")
 
 

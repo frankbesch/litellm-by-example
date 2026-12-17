@@ -3,6 +3,11 @@
 # real model server mounts. The model server itself never has internet. (On a disconnected
 # site, the same step runs against an internal model registry or a copied volume.)
 set -euo pipefail
+# roic_ollama is shared with the main lab. A copy with another project name (project.env) refuses to write to it.
+[ -n "${ROIC_PROJECT:-}" ] || ROIC_PROJECT=$(sed -n 's/^ROIC_PROJECT ?= *//p' "$(dirname "$0")/../project.env")
+if [ "$ROIC_PROJECT" != roic ] && [ "${SHARED_MODELS_OK:-}" != 1 ]; then
+  echo "Refused: roic_ollama is shared with the main lab; this copy is project $ROIC_PROJECT. Set SHARED_MODELS_OK=1 to pull into it anyway." >&2; exit 1
+fi
 docker volume create roic_ollama >/dev/null
 docker run -d --rm --name roic-ollama-pull -v roic_ollama:/root/.ollama ollama/ollama:0.40.8 >/dev/null
 trap 'docker stop roic-ollama-pull >/dev/null' EXIT

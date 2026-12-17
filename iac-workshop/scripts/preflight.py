@@ -25,7 +25,7 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import step  # noqa: E402
-from steps import BEATS, BREAK, ORDER, REPAIR  # noqa: E402
+from steps import BEATS, BREAK, ORDER, PROJECT, REPAIR  # noqa: E402
 
 ROOT = step.ROOT
 QUICK = os.environ.get("QUICK") == "1"
@@ -39,6 +39,16 @@ def sh(cmd, timeout=600):
     except subprocess.TimeoutExpired:
         return 124, f"timed out after {timeout} s"
     return p.returncode, (p.stdout + p.stderr).strip()
+
+
+def show_failure(r, tail=40):
+    """Print why a beat failed and the last lines of its captured output, key-like strings scrubbed."""
+    for w in r.get("why") or []:
+        print(f"      why: {w}")
+    lines = step.scrub(r.get("output") or "").splitlines()
+    print(f"      output (last {min(tail, len(lines))} of {len(lines)} lines, keys scrubbed):")
+    for line in lines[-tail:]:
+        print(f"      | {line}")
 
 
 def say(ok, what, detail=""):
@@ -61,20 +71,23 @@ if not (ROOT / "clients" / "keys.env").exists():
     say(rc == 0, "team keys created (make seed)")
 else:
     say(True, "team keys present")
-bad = [v for v in ("DATA_SCIENCE_KEY", "OPS_AUTOMATION_KEY", "APP_DEV_KEY")
-       if sh(f"curl -s -o /dev/null -w '%{{http_code}}' --max-time 10 http://127.0.0.1:4000/v1/models "
-             f"-H \"Authorization: Bearer ${v}\"")[1] != "200"]
-if bad:
+codes = {v: sh(f"curl -s -o /dev/null -w '%{{http_code}}' --max-time 10 http://127.0.0.1:4000/v1/models "
+               f"-H \"Authorization: Bearer ${v}\"")[1] for v in ("DATA_SCIENCE_KEY", "OPS_AUTOMATION_KEY", "APP_DEV_KEY")}
+bad = [v for v, c in codes.items() if c == "401"]      # only a key the gateway does not know is replaced
+other = [f"{v} HTTP {c}" for v, c in codes.items() if c not in ("200", "401")]
+if other:
+    say(False, "team keys accepted by the gateway", ", ".join(other) + ". Run make doctor.")
+elif bad:
     rc, out = sh("python3 scripts/seed.py")
     say(rc == 0, "stale team keys replaced (make seed)", ", ".join(bad) + " were refused; if Open WebUI is running, run make webui")
 else:
     say(True, "team keys accepted by the gateway")
 
 # 2
-rc, cur = sh("docker exec roic-ollama-1 printenv OLLAMA_KEEP_ALIVE")
+rc, cur = sh(f"docker exec {PROJECT}-ollama-1 printenv OLLAMA_KEEP_ALIVE")
 if cur.strip() != KEEP_ALIVE:
     sh(f"make -s keepalive KEEP_ALIVE={KEEP_ALIVE}", 300)
-    rc, cur = sh("docker exec roic-ollama-1 printenv OLLAMA_KEEP_ALIVE")
+    rc, cur = sh(f"docker exec {PROJECT}-ollama-1 printenv OLLAMA_KEEP_ALIVE")
 say(cur.strip() == KEEP_ALIVE, f"model keep-alive {KEEP_ALIVE}", f"now {cur.strip() or 'unset'}")
 
 # 3
@@ -95,11 +108,15 @@ for bid in live:
         r = step.run(bid)
         times.append(r["seconds"])
         oks.append(r["ok"])
+        if not r["ok"]:
+            break  # keep the failing run's output for show_failure
     ok = all(oks)
     rows.append((bid, BEATS[bid]["title"], times, ok))
     budget = 20 if BEATS[bid].get("slow") else 5
     say(ok, f"beat {bid} {BEATS[bid]['title']}",
         " / ".join(f"{x:.1f} s" for x in times) + ("" if max(times) <= budget else f"  SLOW: over {budget} s"))
+    if not ok:
+        show_failure(r)
 
 # 6
 if not QUICK:
@@ -109,6 +126,8 @@ if not QUICK:
             label = (f"beat {bid} break: make test fails on exactly the two predicted checks" if bid == BREAK
                      else f"beat {bid} revert: make test passes")
             say(r["ok"], label, f"{r['seconds']:.0f} s" + ("" if r["ok"] else "; " + "; ".join(r["why"])))
+            if not r["ok"]:
+                show_failure(r)
     finally:
         rc, out = sh("python3 scripts/break_control.py revert")
         say("baseline" in out, "app-dev left at baseline")

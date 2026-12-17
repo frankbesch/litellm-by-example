@@ -10,7 +10,8 @@ if [ -z "${DOCKER_HOST:-}" ] && [ -S "$HOME/.colima/default/docker.sock" ]; then
   export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
 fi
 
-PROJECT=roic
+[ -n "${ROIC_PROJECT:-}" ] || ROIC_PROJECT=$(sed -n 's/^ROIC_PROJECT ?= *//p' project.env)   # compose project name (project.env)
+PROJECT=$ROIC_PROJECT
 DAY=$(date -u +%Y-%m-%d)
 OUT="results/$DAY/versions.txt"
 mkdir -p "results/$DAY"

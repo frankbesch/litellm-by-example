@@ -42,7 +42,7 @@
    "type": "security",
    "label": "LiteLLM gateway",
    "sublabel": ":4000, joins all four networks",
-   "tag": "v1.106.6",
+   "tag": "v1.113.5",
    "pos": [
     370,
     170
