@@ -1,6 +1,6 @@
 # Platforms: where this lab has been shown to run
 
-Last updated 2026-11-13. This page claims only what has run. Anything else says UNTESTED.
+Last updated 2026-11-13. This page claims only what has run. Anything else says UNTESTED. The x86 and Windows rows ran on the older versions (LiteLLM v1.106.6). On the 2026-12-17 versions only macOS on Apple silicon has run.
 
 | Platform | Status | Evidence | Notes |
 |---|---|---|---|

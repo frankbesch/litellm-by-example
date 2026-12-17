@@ -66,7 +66,7 @@ uninstall: env ## remove everything this workshop put on the machine: containers
 ifeq ($(ROIC_PROJECT),roic)
 	$(DC) --profile webui down -v --rmi all --remove-orphans
 	-docker volume rm roic_ollama
-	-docker rmi ollama/ollama:0.40.8
+	-docker rmi $$(sed -n 's/^ *image: *\(ollama\/ollama:[^ ]*\).*/\1/p' compose.yaml)
 else
 	$(DC) --profile webui down -v --rmi $(if $(filter 1,$(SHARED_MODELS_OK)),all,local) --remove-orphans
 	@if [ "$(SHARED_MODELS_OK)" = 1 ]; then docker volume rm roic_ollama || true; else echo "Kept roic_ollama and the images: shared with the main lab (set SHARED_MODELS_OK=1 to delete them)."; fi

@@ -78,7 +78,7 @@ Eight steps. Seven run commands against the live lab and show the line that prov
 
 `make test` runs 22 checks from the team container and 6 auditor checks. Four auditor checks read the gateway's spend records, one reads a Langfuse trace, and one reads a team's settings. Light mode has no Langfuse, so it skips the trace check and runs 27. The command prints `ALL CHECKS PASSED` or exits nonzero.
 
-The picture shows a run from a fresh clone on macOS, with LiteLLM v1.106.6: [log](iac-workshop/results/2026-12-14/gates-152042.log). The same 28 checks pass on v1.113.5: [log](iac-workshop/results/2026-12-17/gates-075513.log).
+The picture shows a run from a fresh clone on macOS, with LiteLLM v1.106.6: [log](iac-workshop/results/2026-12-14/gates-152042.log). The same 28 checks pass on v1.113.5: [log](iac-workshop/results/2026-12-17/gates-090026.log).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/checks-dark.svg">

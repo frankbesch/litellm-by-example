@@ -5,11 +5,12 @@
 set -euo pipefail
 # roic_ollama is shared with the main lab. A copy with another project name (project.env) refuses to write to it.
 [ -n "${ROIC_PROJECT:-}" ] || ROIC_PROJECT=$(sed -n 's/^ROIC_PROJECT ?= *//p' "$(dirname "$0")/../project.env")
+OLLAMA_IMAGE=$(sed -n 's/^ *image: *\(ollama\/ollama:[^ ]*\).*/\1/p' "$(dirname "$0")/../compose.yaml")   # pinned in compose.yaml
 if [ "$ROIC_PROJECT" != roic ] && [ "${SHARED_MODELS_OK:-}" != 1 ]; then
   echo "Refused: roic_ollama is shared with the main lab; this copy is project $ROIC_PROJECT. Set SHARED_MODELS_OK=1 to pull into it anyway." >&2; exit 1
 fi
 docker volume create roic_ollama >/dev/null
-docker run -d --rm --name roic-ollama-pull -v roic_ollama:/root/.ollama ollama/ollama:0.40.8 >/dev/null
+docker run -d --rm --name roic-ollama-pull -v roic_ollama:/root/.ollama "$OLLAMA_IMAGE" >/dev/null
 trap 'docker stop roic-ollama-pull >/dev/null' EXIT
 # Wait for the model server to answer (up to about 60 s), instead of a fixed sleep.
 ready=0

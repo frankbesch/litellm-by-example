@@ -24,6 +24,7 @@ PROJECT = __import__("os").environ.get("ROIC_PROJECT") or next(   # compose proj
     l.split("=", 1)[1].strip() for l in (ROOT / "project.env").read_text().splitlines() if l.startswith("ROIC_PROJECT "))
 LITE = (ROOT / ".lite").exists()
 LITE_SERVICES = ["litellm", "litellm-db", "ollama", "mcp-docs", "mcp-tickets", "mcp-status", "client"]
+OLLAMA_IMAGE = re.search(r"image: (ollama/ollama:\S+)", (ROOT / "compose.yaml").read_text()).group(1)
 LANGFUSE_SERVICES = ["langfuse-web", "langfuse-worker", "clickhouse", "minio", "redis", "postgres"]
 MODELS = ["qwen3:4b-instruct", "granite3.3:2b", "nomic-embed-text"]
 UP = "make up" + (" LITE=1" if (pathlib.Path(__file__).resolve().parent.parent / ".lite").exists() else "")
@@ -98,7 +99,7 @@ def main():
     # 2. Docker's own disk: when it fills, databases stop and services loop on errors
     rc, out = sh(["docker", "exec", f"{PROJECT}-ollama-1", "df", "-Pk", "/"])
     if rc != 0:
-        rc, out = sh(["docker", "run", "--rm", "--entrypoint", "df", "ollama/ollama:0.40.8", "-Pk", "/"], 60)
+        rc, out = sh(["docker", "run", "--rm", "--entrypoint", "df", OLLAMA_IMAGE, "-Pk", "/"], 60)
     free = None
     if rc == 0 and len(out.splitlines()) > 1:
         free = int(out.splitlines()[-1].split()[3]) / 1024 ** 2

@@ -5,6 +5,7 @@
 cd "$(dirname "$0")/.."
 fix=0
 [ -n "${ROIC_PROJECT:-}" ] || ROIC_PROJECT=$(sed -n 's/^ROIC_PROJECT ?= *//p' project.env)   # compose project name (project.env)
+OLLAMA_IMAGE=$(sed -n 's/^ *image: *\(ollama\/ollama:[^ ]*\).*/\1/p' compose.yaml)   # pinned in compose.yaml
 pass() { printf 'PASS  %s\n' "$1"; }
 warn() { printf 'WARN  %s\n' "$1"; }
 bad()  { printf 'FIX   %s\n' "$1"; fix=1; }
@@ -61,9 +62,9 @@ else bad "Docker memory: ~${gb} GB; give the Docker VM ${need_mem} GB (Colima: c
 # are in the roic_ollama volume (checked with the model server image, and only if that image is already here).
 free=$(df -Pk . | awk 'NR==2{print int($4/1024/1024)}')
 models_ok=0
-if docker volume inspect roic_ollama >/dev/null 2>&1 && docker image inspect ollama/ollama:0.40.8 >/dev/null 2>&1; then
+if docker volume inspect roic_ollama >/dev/null 2>&1 && docker image inspect "$OLLAMA_IMAGE" >/dev/null 2>&1; then
   lib=/m/models/manifests/registry.ollama.ai/library
-  docker run --rm --entrypoint sh -v roic_ollama:/m:ro ollama/ollama:0.40.8 -c \
+  docker run --rm --entrypoint sh -v roic_ollama:/m:ro "$OLLAMA_IMAGE" -c \
     "test -f $lib/qwen3/4b-instruct && test -f $lib/granite3.3/2b && test -f $lib/nomic-embed-text/latest" \
     >/dev/null 2>&1 && models_ok=1
 fi
@@ -74,8 +75,8 @@ else bad "disk free: ${free} GB; about 10 GB needed"; fi
 # Docker's own disk (the VM disk on Colima or Docker Desktop) can fill up even when the host has room.
 # Measured only if the model server image is already here, so make check never downloads anything.
 dfree=
-docker image inspect ollama/ollama:0.40.8 >/dev/null 2>&1 &&
-  dfree=$(docker run --rm --entrypoint df ollama/ollama:0.40.8 -Pk / 2>/dev/null | awk 'NR==2{print int($4/1024/1024)}')
+docker image inspect "$OLLAMA_IMAGE" >/dev/null 2>&1 &&
+  dfree=$(docker run --rm --entrypoint df "$OLLAMA_IMAGE" -Pk / 2>/dev/null | awk 'NR==2{print int($4/1024/1024)}')
 if [ -n "$dfree" ] && [ "$dfree" -lt 10 ]; then warn "Docker's own disk has ${dfree} GB free; models, images and data need up to about 10 GB (docker system df shows what to prune)"
 elif [ -n "$dfree" ]; then pass "Docker's own disk: ${dfree} GB free"; fi
 
