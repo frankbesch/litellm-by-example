@@ -1,4 +1,4 @@
-run keys ready for run-20261217-075057 (values not shown)
+run keys ready for run-20261217-075513 (values not shown)
 PASS  G1  team machine -> model server by name is unreachable  name not resolvable
 PASS  G1  team machine -> model server by IP is unreachable  timed out (no route)
 PASS  G1  team machine -> ticket tool server by name is unreachable  name not resolvable
@@ -19,17 +19,17 @@ PASS  G4  prompt-injection attempt is blocked  HTTP 400: Content blocked: prompt
 PASS  G4  email prompt passes (masking is proven by the auditor)  HTTP 200
 PASS  G4  card number in a model RESPONSE is masked on the way out  HTTP 200: '[CREDIT_CARD_REDACTED]'
 PASS  G4  tool call carrying an SSN is blocked  Error: Content blocked: us_ssn pattern detected
-PASS  G5  key budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Key=run-budget-key (sk-...Qvmg) Cu
-PASS  G5  team budget: allowed first, then refused once spend passes the budget  codes [200, 422]: Budget has been exceeded! Team=4996a40c-0de3-4237-8562-48dcb
+PASS  G5  key budget: allowed first, then refused once spend passes the budget  codes [200, 200, 422]: Budget has been exceeded! Key=run-budget-key (sk-...imdA) Cu
+PASS  G5  team budget: allowed first, then refused once spend passes the budget  codes [200, 422]: Budget has been exceeded! Team=41cd2d2a-015f-429f-b1c7-21d38
 
 22 of 22 team-side checks passed
-EVIDENCE {"run_id": "run-20261217-075057", "calls": {"ds_ok": "567cd97b-8580-4ada-b9fc-35c6c91dc9f6", "email": "7b0c74f6-f1af-4bb1-96d3-4590c9cd0153", "response_mask": "2ccf6885-77cb-4fe0-a079-3dd1f24fef7e"}, "tool_call_start": "2026-12-17T13:51:08Z"}
+EVIDENCE {"run_id": "run-20261217-075513", "calls": {"ds_ok": "2e6f95ee-6ab5-4d84-bbed-e09c403477c4", "email": "bda53478-c046-474d-891d-a208f5cea517", "response_mask": "4ee322aa-00b8-41fa-b6ed-9ad322b4d329"}, "tool_call_start": "2026-12-17T13:55:24Z"}
 PASS  AUDIT  G1 call charged to data-science at the rate card  team=data-science tokens=46+3 recorded=$0.00000580 expected=$0.00000580
 PASS  AUDIT  G4 email was masked before the model (gateway record)  stored request: [{"role": "user", "content": "Repeat exactly, nothing else: contact [E | pii-mask counted {'email': 1}
 PASS  AUDIT  G4 response-check masked a card number in model output (gateway record)  pii-block on input: success | response-check counted {'credit_card': 1}
 PASS  AUDIT  G3 ops ticket tool call charged at its configured price  tool=roic_tickets/get_ticket recorded=$0.005 configured=$0.005 team=ops-automation
-PASS  AUDIT  G5 Langfuse has a trace after this run started, from team ops-automation, with the redacted input and a cost  31 generations since 2026-12-17T13:51:08Z; cost $0.000018
+PASS  AUDIT  G5 Langfuse has a trace after this run started, from team ops-automation, with the redacted input and a cost  29 generations since 2026-12-17T13:55:24Z; cost $0.000018
 PASS  AUDIT  G2 app-dev team profile: 3 requests/min, roic-fast and roic-embed only  rpm_limit=3 models=['roic-fast', 'roic-embed']
 
 6 of 6 auditor checks passed
-ALL CHECKS PASSED (run-20261217-075057)
+ALL CHECKS PASSED (run-20261217-075513)
