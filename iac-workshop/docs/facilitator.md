@@ -63,7 +63,7 @@ On screen (rows from `docs/platform-landing.md`, section 1; "confirm" markers ke
 
 | Piece | On this laptop | On the private AI platform | What changes |
 |---|---|---|---|
-| Gateway | LiteLLM v1.106.6 in one container, set by a config file | LiteLLM, installed by the platform team or bundled with the platform | Same software. Whether the config file carries over: confirm. |
+| Gateway | LiteLLM v1.113.5 in one container, set by a config file | LiteLLM, installed by the platform team or bundled with the platform | Same software. Whether the config file carries over: confirm. |
 | Networks | Docker networks: edge, models, tools | Kubernetes network policy; Kubernetes runs containers across many servers. Confirm. | Different: isolation moves to the cluster's rules. |
 | Models | Ollama on the laptop's processor (CPU) | A model-serving layer on GPUs, processors built for AI | Different: three settings change: the server address, the model string and the credential. |
 | Teams | scripts/seed.py: three teams with keys, budgets and limits | Platform projects map to LiteLLM teams: confirm. Which sign-in groups map to which project: confirm. | Different: teams come from platform projects, not a script. |
@@ -181,7 +181,7 @@ curl -s --max-time 60 -D - -o /dev/null $GW/v1/chat/completions -H "Authorizatio
 
 - **Before you run:** From the client container, which plays a team machine, this tries to reach the model server and the ticket tool server directly, skipping the gateway; watch both lines: UNREACHABLE means the team machine cannot even find the server by its name.
 - **Run:** `make step-1c` · recorded: `make replay-1c`
-- **Point at:** the line matching `ollama:11434\s+UNREACHABLE`
+- **Point at:** the line matching `ollama:11434\s+UNREACHABLE \(name not resolvable`
 - **Land:** You just saw from a team machine, neither the model server nor the ticket tool server can be found by name.
 - **Boundary (on screen):** This checks two servers, by name, from one team machine. Step 7's tests also try both by IP address, and neither connects. Network isolation does not stop someone with admin rights on the machine that runs Docker.
 - **Note:** Runs inside roic-client-1; both probes print UNREACHABLE (name lookup fails).

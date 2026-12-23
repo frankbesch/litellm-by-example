@@ -8,3 +8,6 @@ results/console/
 .DS_Store
 .lite
 results/doctor/
+
+switchyard/config.generated-*.yaml
+garak/config.generated-*.yaml

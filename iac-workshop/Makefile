@@ -10,14 +10,23 @@ endif
 ifndef COMPOSE
 COMPOSE := $(shell docker compose version >/dev/null 2>&1 && echo "docker compose" || echo docker-compose)
 endif
-DC = $(COMPOSE) -p roic -f langfuse.yml -f compose.yaml
+# Compose project name: set once in project.env. A copy with another name gets its own containers and data. The models volume roic_ollama (4.3 GB) and the images are shared, so a copy does not download
+# or delete them unless SHARED_MODELS_OK=1 is set.
+include project.env
+ifeq ($(strip $(ROIC_PROJECT)),)
+$(error ROIC_PROJECT is empty: set a name in project.env, or unset it in your shell)
+endif
+export ROIC_PROJECT
+DC = $(COMPOSE) -p $(ROIC_PROJECT) -f langfuse.yml -f compose.yaml
+SHARED_GUARD = @[ "$(ROIC_PROJECT)" = roic ] || [ "$(SHARED_MODELS_OK)" = 1 ] || { echo "Refused: roic_ollama and the ollama image are shared with the main lab (project roic); this is project $(ROIC_PROJECT). Set SHARED_MODELS_OK=1 to $(1) anyway."; exit 1; }
 
-.PHONY: start check env models up seed test doctor reinstall logins down reset uninstall ps logs traces-off traces-on warm webui preflight demo practice steps console facilitator keepalive run-card
+.PHONY: start check env models up seed test doctor reinstall logins down reset uninstall ps logs traces-off traces-on warm webui preflight demo practice steps console facilitator keepalive run-card switchyard garak
 check:    ## host check before the model download: tools, Docker size, disk, free ports (LITE=1 for the light stack)
 	@COMPOSE="$(COMPOSE)" LITE=$(LITE) bash scripts/check-host.sh
 env:      ## create .env with random secrets
 	bash scripts/gen-env.sh
 models:   ## load local models into the roic_ollama volume (needs internet once)
+	$(call SHARED_GUARD,pull models into it)
 	bash scripts/pull-models.sh
 LITE_SERVICES = litellm litellm-db ollama mcp-docs mcp-tickets mcp-status client
 LANGFUSE_SERVICES = langfuse-web langfuse-worker clickhouse minio redis postgres
@@ -53,10 +62,15 @@ reset: env ## stop and delete gateway, Langfuse and Open WebUI data (models are 
 	$(DC) --profile webui down -v
 	rm -f clients/keys.env .lite
 uninstall: env ## remove everything this workshop put on the machine: containers, data, the 4.3 GB models volume, its images
-	@[ "$(YES)" = 1 ] || { printf 'This deletes all workshop data, the models volume roic_ollama and the images. Type yes: '; read a; [ "$$a" = yes ] || { echo "cancelled"; exit 1; }; }
+	@[ "$(YES)" = 1 ] || { printf 'This deletes all workshop data of project $(ROIC_PROJECT) and its images (the shared models volume only when the project is roic or SHARED_MODELS_OK=1). Type yes: '; read a; [ "$$a" = yes ] || { echo "cancelled"; exit 1; }; }
+ifeq ($(ROIC_PROJECT),roic)
 	$(DC) --profile webui down -v --rmi all --remove-orphans
 	-docker volume rm roic_ollama
-	-docker rmi ollama/ollama:0.40.8
+	-docker rmi $$(sed -n 's/^ *image: *\(ollama\/ollama:[^ ]*\).*/\1/p' compose.yaml)
+else
+	$(DC) --profile webui down -v --rmi $(if $(filter 1,$(SHARED_MODELS_OK)),all,local) --remove-orphans
+	@if [ "$(SHARED_MODELS_OK)" = 1 ]; then docker volume rm roic_ollama || true; else echo "Kept roic_ollama and the images: shared with the main lab (set SHARED_MODELS_OK=1 to delete them)."; fi
+endif
 	rm -f .env .lite clients/keys.env clients/run-keys.env clients/demo-keys.env
 	rm -rf results/console
 	@echo "Uninstalled. The repo folder itself is left in place; delete it when you are done."
@@ -65,7 +79,11 @@ traces-off: ## full stack only: stop Langfuse to save ~3 GB (LiteLLM keeps worki
 traces-on:  ## full stack only: start Langfuse again after traces-off. To leave light mode, run make up
 	$(DC) start postgres redis minio clickhouse langfuse-worker langfuse-web
 warm:       ## load both chat models before a demo, so the first call is fast
-	docker exec -w /work roic-client-1 python -c "from common import *; from openai import OpenAI; c=OpenAI(base_url=GW+'/v1',api_key=KEYS['DATA_SCIENCE_KEY']); [c.chat.completions.create(model=m,max_tokens=1,messages=[{'role':'user','content':'hi'}]) for m in ('roic-reasoning','roic-fast','roic-fast-openai')]; print('warm')"
+	docker exec -w /work $(ROIC_PROJECT)-client-1 python -c "from common import *; from openai import OpenAI; c=OpenAI(base_url=GW+'/v1',api_key=KEYS['DATA_SCIENCE_KEY']); [c.chat.completions.create(model=m,max_tokens=1,messages=[{'role':'user','content':'hi'}]) for m in ('roic-reasoning','roic-fast','roic-fast-openai')]; print('warm')"
+switchyard: ## optional: NVIDIA Switchyard as a model router behind the same team rules; a second gateway on port 4500, removed at the end
+	python3 scripts/switchyard_check.py
+garak:      ## optional, experimental: attack the injection filter with NVIDIA garak, filter off and on; PROMPTS=25 by default; the lab is not changed
+	PROMPTS=$(PROMPTS) python3 scripts/garak_check.py
 webui:      ## app-dev chat UI on http://127.0.0.1:3001 (run after make seed; login in .env)
 	@test -s clients/keys.env || { echo "run make seed first"; exit 1; }
 	bash scripts/gen-env.sh

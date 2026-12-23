@@ -16,7 +16,7 @@ I built this with Claude Code and Codex as coding partners.
 | Ollama's [OpenAI-compatible API](https://docs.ollama.com/api/openai-compatibility) | One Ollama server behind two provider types (`ollama_chat/` and `openai/`); spend still reconciles. |
 | Ollama library: [qwen3](https://ollama.com/library/qwen3), [granite3.3](https://ollama.com/library/granite3.3), [nomic-embed-text](https://ollama.com/library/nomic-embed-text) | `qwen3:4b` is the thinking variant; I needed `qwen3:4b-instruct`. |
 | Model cards: [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), [Granite 3.3 2B](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct), [nomic-embed-text v1.5](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), [Qwen2.5-3B](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) | The three models I use are Apache 2.0. Qwen2.5-3B is research-only, so I dropped it. |
-| [FastMCP](https://gofastmcp.com) 4.1.3 | The three tool servers, about ten lines per tool. |
+| [FastMCP](https://gofastmcp.com) 4.2.10 | The three tool servers, about ten lines per tool. |
 | Langfuse [Docker Compose self-hosting](https://langfuse.com/self-hosting/deployment/docker-compose) | The laptop setup in `langfuse.yml`. |
 | [Open WebUI docs](https://docs.openwebui.com/) | `ENABLE_FORWARD_USER_INFO_HEADERS` plus LiteLLM's `user_header_name`, for per-user spend (beat 5b). |
 | [Colima](https://github.com/abiosoft/colima) | The macOS runtime; the full stack needs a 14 GB VM. |
@@ -29,6 +29,7 @@ I built this with Claude Code and Codex as coding partners.
 - I expected a budget refusal to return 400 or 429. LiteLLM returns 422.
 - I expected spend to show at once. It is written in batches, a few seconds later.
 - One injection category didn't catch "ignore previous instructions". It also needs `prompt_injection_system_prompt`.
+- My first garak scan reported a 100% attack success rate. It had scored 5 of 25 prompts: Ollama refused the rest, because garak sends a zero penalty. `make garak` now fails if any prompt is lost.
 - Tripping app-dev's own rate limit in the demo stalled its next call about 60 s (the SDK retries the 429). The demo now uses a throwaway team.
 - Ollama unloads models after 5 idle minutes: 13.8 s cold versus under half a second warm. The preflight sets keep-alive to 2 h.
 - A blocked prompt never reaches a model, but the gateway still logs it raw as a failure. The lab guide says so.

@@ -20,8 +20,11 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GW = "http://127.0.0.1:4000"
+PROJECT = __import__("os").environ.get("ROIC_PROJECT") or next(   # compose project name, set once in project.env
+    l.split("=", 1)[1].strip() for l in (ROOT / "project.env").read_text().splitlines() if l.startswith("ROIC_PROJECT "))
 LITE = (ROOT / ".lite").exists()
 LITE_SERVICES = ["litellm", "litellm-db", "ollama", "mcp-docs", "mcp-tickets", "mcp-status", "client"]
+OLLAMA_IMAGE = re.search(r"image: (ollama/ollama:\S+)", (ROOT / "compose.yaml").read_text()).group(1)
 LANGFUSE_SERVICES = ["langfuse-web", "langfuse-worker", "clickhouse", "minio", "redis", "postgres"]
 MODELS = ["qwen3:4b-instruct", "granite3.3:2b", "nomic-embed-text"]
 UP = "make up" + (" LITE=1" if (pathlib.Path(__file__).resolve().parent.parent / ".lite").exists() else "")
@@ -94,9 +97,9 @@ def main():
         report("OK", f"Docker engine: {cpus} CPUs, {gb:.0f} GB memory ({'light' if LITE else 'full'} mode)")
 
     # 2. Docker's own disk: when it fills, databases stop and services loop on errors
-    rc, out = sh(["docker", "exec", "roic-ollama-1", "df", "-Pk", "/"])
+    rc, out = sh(["docker", "exec", f"{PROJECT}-ollama-1", "df", "-Pk", "/"])
     if rc != 0:
-        rc, out = sh(["docker", "run", "--rm", "--entrypoint", "df", "ollama/ollama:0.40.8", "-Pk", "/"], 60)
+        rc, out = sh(["docker", "run", "--rm", "--entrypoint", "df", OLLAMA_IMAGE, "-Pk", "/"], 60)
     free = None
     if rc == 0 and len(out.splitlines()) > 1:
         free = int(out.splitlines()[-1].split()[3]) / 1024 ** 2
@@ -115,7 +118,7 @@ def main():
     services = LITE_SERVICES + ([] if LITE else LANGFUSE_SERVICES)
     down, bad = [], []
     for s in services:
-        name = f"roic-{s}-1"
+        name = f"{PROJECT}-{s}-1"
         rc, out = sh(["docker", "inspect", "--format",
                       "{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}|{{.RestartCount}}", name])
         if rc != 0:
@@ -139,7 +142,7 @@ def main():
         report("FIX", f"gateway not ready (HTTP {code or 'no answer'})", RETRY)
     else:
         db = json.loads(body).get("db", "?") if body.startswith("{") else "?"
-        rc, _ = sh(["docker", "exec", "roic-litellm-db-1", "pg_isready", "-U", "litellm"])
+        rc, _ = sh(["docker", "exec", f"{PROJECT}-litellm-db-1", "pg_isready", "-U", "litellm"])
         if db != "connected" or rc != 0:   # readiness can still say connected for a while after the database stops
             report("FIX", f"gateway is up but its database is {'not answering' if rc else db}", RETRY)
         else:
@@ -151,7 +154,7 @@ def main():
         report("OK" if code == 200 else "FIX", f"Langfuse health: HTTP {code or 'no answer'}", RETRY)
 
     # 6. Models
-    rc, out = sh(["docker", "exec", "roic-ollama-1", "ollama", "list"])
+    rc, out = sh(["docker", "exec", f"{PROJECT}-ollama-1", "ollama", "list"])
     missing = [m for m in MODELS if m not in out] if rc == 0 else MODELS
     if rc != 0:
         report("FIX", "model server not answering", RETRY)

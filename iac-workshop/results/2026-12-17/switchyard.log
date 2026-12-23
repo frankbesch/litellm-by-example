@@ -1,0 +1,12 @@
+LiteLLM 1.113.5 · nemo-switchyard 0.4.0a1 · run sy-7d8e6a8d
+PASS  first turn goes to the cheap model  HTTP 200, ollama_chat/granite3.3:2b
+PASS  a stuck agent goes to the strong model  HTTP 200, ollama_chat/qwen3:4b-instruct
+PASS  an SSN in a routed prompt is blocked  HTTP 400
+PASS  a key without roic-auto is refused  HTTP 403
+NOTE  app-dev may not use roic-reasoning: asked directly HTTP 403; through roic-auto HTTP 200, ollama_chat/qwen3:4b-instruct  -> give roic-auto only to a team that may use both models
+PASS  a key's rate limit holds (2 a minute)  HTTP [200, 200, 429, 429]
+PASS  a key's budget holds  HTTP [200, 422]
+PASS  both routed calls are charged to the team at the price of the model that answered  ollama_chat/granite3.3:2b $0.0000117; ollama_chat/qwen3:4b-instruct $0.0001435
+PASS  an email in a routed prompt is masked before the model  read in the stored prompt
+PASS  both teams have their own model list back  compared with the start
+9 of 9 checks passed

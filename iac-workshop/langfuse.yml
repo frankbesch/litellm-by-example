@@ -13,7 +13,7 @@ x-logging: &logging
 
 services:
   langfuse-worker:
-    image: docker.langfuse.com/langfuse/langfuse-worker:4.63.0
+    image: docker.langfuse.com/langfuse/langfuse-worker:4.99.0@sha256:973218e5588f79a87ba9a52d4bda92e921cc72399d2804bf102db30a5f121103
     logging: *logging
     restart: always
     depends_on: &langfuse-depends-on
@@ -122,7 +122,7 @@ services:
       LANGFUSE_IN_APP_AGENT_SANDBOX_AWS_LAMBDA_MICROVM_REGION: ${LANGFUSE_IN_APP_AGENT_SANDBOX_AWS_LAMBDA_MICROVM_REGION:-}
 
   langfuse-web:
-    image: docker.langfuse.com/langfuse/langfuse:4.63.0
+    image: docker.langfuse.com/langfuse/langfuse:4.99.0@sha256:fe8515dcdbf7c3bc75ac5a48d644e76aad925f843c532cf30ffb381843896eed
     logging: *logging
     restart: always
     depends_on: *langfuse-depends-on

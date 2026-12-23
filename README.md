@@ -24,7 +24,7 @@ One LiteLLM gateway joins four Docker networks. Team machines sit on the edge ne
 
 | Piece | What it is here |
 |---|---|
-| Gateway | LiteLLM v1.106.6, open source, pinned by image digest |
+| Gateway | LiteLLM v1.113.5, open source, pinned by image digest |
 | Models | Three Apache 2.0 models on CPU through Ollama: `qwen3:4b-instruct`, `granite3.3:2b`, `nomic-embed-text`. Teams see four names, because Granite is offered through two kinds of endpoint |
 | Tools | Three small MCP (Model Context Protocol) servers: docs, tickets, status. Team machines reach them only through the gateway |
 | Guardrails | LiteLLM's content filter, which matches patterns. Prompts: block SSNs, card numbers, AWS and API keys, compact IBANs and two categories of prompt injection; mask emails and US phone numbers. Replies: mask SSNs and card numbers. Tool arguments: block SSNs and card numbers. Presidio, for names and places, is optional and off by default. |
@@ -78,7 +78,7 @@ Eight steps. Seven run commands against the live lab and show the line that prov
 
 `make test` runs 22 checks from the team container and 6 auditor checks. Four auditor checks read the gateway's spend records, one reads a Langfuse trace, and one reads a team's settings. Light mode has no Langfuse, so it skips the trace check and runs 27. The command prints `ALL CHECKS PASSED` or exits nonzero.
 
-This run is from a fresh clone of this repo, on macOS with the models already downloaded: [log](iac-workshop/results/2026-12-14/gates-152042.log).
+The picture shows a run from a fresh clone on macOS, with LiteLLM v1.106.6: [log](iac-workshop/results/2026-12-14/gates-152042.log). The same 28 checks pass on v1.113.5: [log](iac-workshop/results/2026-12-17/gates-090026.log).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/checks-dark.svg">
@@ -104,7 +104,8 @@ make step-7b   # take it back, run them again: ALL CHECKS PASSED
 **They do not show:**
 
 - **That all sensitive data is caught.** The filters match formats. The workshop shows an IBAN typed with spaces getting through. Tool results are not filtered, so an agent can see an SSN that a tool returns.
-- **That blocked means not stored.** A prompt the filters block never reaches a model, but the gateway keeps it unmasked in its spend log and sends it to Langfuse when Langfuse is running. Use made-up data only.
+- **That prompt injection is stopped.** The filter matches known phrases. In an optional, experimental scan with NVIDIA garak, it blocked 0 of 25 attacks: `make garak` ([log](iac-workshop/results/2026-12-23/garak.log)).
+- **That blocked means not stored.** A prompt the filters block never reaches a model, but the gateway keeps it unmasked in its spend log and sends it to Langfuse when Langfuse is running. Anyone with the same team key can read it back from the gateway (`/spend/logs`). Use made-up data only.
 - **Every rule in the config.** `make test` has no check for phone masking, the AWS key, API key and IBAN blocks, token limits, or direct access to the docs and status servers. Workshop step 4c tests the IBAN block.
 - **That one team's machine is separate from another's.** One container holds all three teams' keys. The checks test what a key allows.
 - **Production behavior.** Several gateway copies, failover and company sign-in were not tested.

@@ -1,0 +1,5 @@
+alice, shared key   email prompt: HTTP 200   SSN prompt: HTTP 400
+bob, shared key     reads 2 of alice's 2 rows · email readable: no, masked · SSN readable: YES · the model's reply readable: YES
+the other team      own history: HTTP 200, 0 of alice's rows · asking for the shared key's rows: HTTP 403
+carol, her own key  own history: HTTP 200, 0 of alice's rows · asking for the shared key's rows: HTTP 403 · her key deleted: HTTP 200
+as the guide says

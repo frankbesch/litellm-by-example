@@ -24,7 +24,7 @@ import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from steps import (BEATS, BREAK, GW, ORDER, ORIENTATION, OUTCOME, PATH, REPAIR, STANDIN, START,  # noqa: E402
+from steps import (BEATS, BREAK, GW, ORDER, PROJECT, ORIENTATION, OUTCOME, PATH, REPAIR, STANDIN, START,  # noqa: E402
                    STANDIN_FOOT, STANDIN_HEAD, STEPS, TERMS)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,7 +43,7 @@ def scrub(text):
 
 
 def env():
-    e = dict(os.environ, GW=GW)
+    e = dict(os.environ, GW=GW, ROIC_PROJECT=PROJECT)
     if "DOCKER_HOST" not in e and COLIMA.exists():
         e["DOCKER_HOST"] = f"unix://{COLIMA}"
     for f in ("clients/keys.env", "clients/demo-keys.env"):

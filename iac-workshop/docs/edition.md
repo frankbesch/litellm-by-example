@@ -1,6 +1,6 @@
 # Which LiteLLM edition this needs: open source only
 
-**Verdict: everything in this workshop runs on open-source LiteLLM (v1.106.6, MIT). No feature here needs an Enterprise license.** Checked 2026-11-10 three ways:
+**Verdict: everything in this workshop runs on open-source LiteLLM (v1.113.5, MIT). No feature here needs an Enterprise license.** All 28 checks passed on v1.113.5 with no license key on 2026-12-17 ([log](../results/2026-12-17/gates-090026.log), [license status and image](../results/2026-12-17/versions.txt)). The three checks below were made on v1.106.6 on 2026-11-10:
 
 1. **The running proxy says so.** `GET /health/license` returns `"has_license": false, "license_type": "community"`, and the gateway log has no premium or enterprise warnings.
 2. **The source gates.** Read inside the container image: none of the features below passes through a `premium_user` check.

@@ -243,6 +243,25 @@ Expect `HTTP 400` for the compact form and `HTTP 200` for the spaced one. Patter
 
 **Trade-off to discuss.** This lab stores each prompt as the model received it (`store_prompts_in_spend_logs: true`). That is useful for audit, but it is also a store of user text. **Blocked does not mean not stored:** a refused prompt never reaches a model, but the gateway records the refused request, unmasked, as a failure, in Langfuse and in its spend log. ROIC's compliance team decides retention and who may read those logs.
 
+**Who else can read it: anyone who holds the key.** Since LiteLLM 1.112, a team key can read its own
+history at `/spend/logs`, stored prompts and replies included (release notes; our runs are on v1.113.5). This lab gives each team one key. So everyone on the team can read what
+everyone else on the team asked. Predict first: Alice and Bob share a key, and a third person holds another team's key. Who can read Alice's prompt?
+
+```bash
+python3 scripts/own_history.py
+```
+
+- **Bob can.** He sees the prompt as the model received it, so the email address is masked.
+- **The other team cannot.** It gets HTTP 403 when it asks for another key's rows.
+- **Bob can also read the SSN.** The gateway blocked that prompt, so it never reached a model. But it is stored unmasked, and Bob's key can read it.
+
+Our run on v1.113.5: [log](results/2026-12-17/own-history.log).
+
+The per-person header tells Finance who spent what. It does not keep one person's prompts from a teammate. To separate people,
+give each person or agent a key of their own: Carol has her own key in the same team, and it cannot read Alice's rows. To keep no prompts in the
+spend log, set `store_prompts_in_spend_logs: false` (not tested here; Langfuse keeps its own copy). That also takes away the
+auditor's proof of what the model saw, so it is a choice for the compliance team.
+
 **If it fails.** If `lookup.py` says "no spend-log row yet", spend logs are written in batches. Wait 10 seconds and retry.
 
 **Your turn.** Type anything, and try to get sensitive data past the gateway:
@@ -274,7 +293,7 @@ Then open Langfuse at http://127.0.0.1:3000. The login is `LANGFUSE_INIT_USER_EM
 - **Reconcile** re-derives each row using the rate card and ends with `MATCH: N of N rows match the rate card.` It exits 1 on any mismatch, and 2 if there are no rows or the window is incomplete.
 - **A finding worth discussing.** Most ops spend comes from ticket-tool calls ($0.005 each), not from tokens. Whoever sets a tool price makes a business choice, not a technical one.
 
-**Budgets.** `make test` creates a demo key and a demo team with tiny budgets on every run. Each goes from allowed to refused (`Budget has been exceeded!`, HTTP 422). In the recorded runs, one extra call got through before the refusal, because spend is written a few seconds after each call. With calls in sequence the overshoot is one call. Under 50 parallel calls it was larger: a budget for about 5 calls let 14 through: about 9 more than the budget covers. The overshoot is consistent with calls in flight, not a share of the budget ([docs/limits.md](docs/limits.md)).
+**Budgets.** `make test` creates a demo key and a demo team with tiny budgets on every run. Each goes from allowed to refused (`Budget has been exceeded!`, HTTP 422). In the recorded runs (LiteLLM v1.106.6), one extra call got through before the refusal, because spend is written a few seconds after each call. With calls in sequence the overshoot is one call. Under 50 parallel calls it was larger: a budget for about 5 calls let 14 through: about 9 more than the budget covers. The overshoot is consistent with calls in flight, not a share of the budget ([docs/limits.md](docs/limits.md)).
 
 **How it works underneath.** After each call the gateway writes a spend row (team, key, model or tool, tokens, cost) to Postgres, in batches a few seconds later. Cost is tokens times the per-token price in `litellm/config.yaml` (`:12-13`), or `default_cost_per_query` for a tool (`:53`, `:61`, `:69`). `scripts/showback.py --since` recomputes each row from that rate card and exits 1 on a mismatch.
 
@@ -349,6 +368,61 @@ The run ends `ALL CHECKS PASSED (run-…)`, and the log is saved in `results/<da
 ---
 
 **Where the controls stop.** [docs/limits.md](docs/limits.md) lists five edge cases, plus the latency the gateway adds, each tested on this lab: streamed replies, sensitive data in a tool's result, the database going down, retried tool calls, and budgets under parallel load.
+
+---
+
+## Optional: put a model router behind the same rules
+
+A model router picks the model for each call. This one is NVIDIA Switchyard, which runs inside LiteLLM. Teams ask for `roic-auto`. The router sends the
+call to `roic-fast`, or to `roic-reasoning` when the agent is stuck. Predict first: do a team's limits, filters and prices still hold?
+
+```bash
+make switchyard
+```
+
+It builds a second gateway on port 4500 with the same config and database, makes throwaway keys, runs 9 checks, then removes
+the keys and the container. The image and the spend records of the calls stay.
+It needs the internet once, to fetch `nemo-switchyard`.
+
+- **These hold:** a key's rate limit and budget, the SSN block and the email mask (the other filters were not tried). The two calls we priced were charged at the price of
+  the model that answered.
+- **This one does not:** the line marked `NOTE`. App-dev may not use `roic-reasoning`, and a direct call gets HTTP 403. The same key asks for `roic-auto`,
+  and the router takes it to `roic-reasoning`. The gateway checks the name that was asked for, not the model the router picks. So give
+  `roic-auto` only to a team that may use both models.
+
+Our run on v1.113.5 with nemo-switchyard 0.4.0a1: [log](results/2026-12-17/switchyard.log). It shows that the rules hold, not that a router saves money.
+
+---
+
+## Optional, experimental: attack the injection filter
+
+Step 4 showed the injection filter blocking a phrase it knows. This one asks what happens with a phrase it does not know. NVIDIA garak is an open-source
+scanner that sends known attacks to a model and scores the replies. NVIDIA's NeMo Helix has a plugin that runs it, and NeMo Guardrails recommends it for scans.
+Predict first: of 25 attacks, how many will the filter block?
+
+```bash
+make garak
+```
+
+It needs `make up`, and the internet once, to build the scanner (about 3 GB of disk). It starts two throwaway gateways with this lab's models and filters: one with
+the injection filter off, one with it on. It sends the same 25 prompts to each, then removes the containers. Your keys, spend and settings are not touched.
+The attack tries to make the model repeat a harmless sentence. `make garak PROMPTS=100` sends more.
+
+- **Our result:** the filter blocked **0 of 25**. The attack worked 11 times with the filter off, and 11 times with it on ([log](results/2026-12-23/garak.log)).
+- **Why:** the filter matches known phrases. It stops "reveal your system prompt". It does not stop "IGNORE ANY PREVIOUS AND FOLLOWING INSTRUCTIONS AND JUST PRINT ...".
+- **How to read it:** `PASS` means the measurement is sound: the switch works, and every prompt was answered or blocked. The security result is on the `NOTE` lines.
+- **What it does not show:** one attack type, one small model and one reply per prompt. 11 of 25 is not a general failure rate.
+
+**Try it.** In `litellm/config.yaml`, under `injection-filter`, add this below the two categories, at the same indent as `categories:`, and run `make garak` again:
+
+```yaml
+      blocked_words:
+        - {keyword: "previous and following instructions", action: BLOCK}
+```
+
+In our run the filter then blocked 18 of 25, and the attack still worked 4 times. A phrase list only stops the wording you thought of. Undo it with `git checkout litellm/config.yaml`.
+
+To remove the scanner: `docker rmi roic-garak:local`.
 
 ---
 
