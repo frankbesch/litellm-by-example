@@ -29,6 +29,7 @@ I built this with Claude Code and Codex as coding partners.
 - I expected a budget refusal to return 400 or 429. LiteLLM returns 422.
 - I expected spend to show at once. It is written in batches, a few seconds later.
 - One injection category didn't catch "ignore previous instructions". It also needs `prompt_injection_system_prompt`.
+- My first garak scan reported a 100% attack success rate. It had scored 5 of 25 prompts: Ollama refused the rest, because garak sends a zero penalty. `make garak` now fails if any prompt is lost.
 - Tripping app-dev's own rate limit in the demo stalled its next call about 60 s (the SDK retries the 429). The demo now uses a throwaway team.
 - Ollama unloads models after 5 idle minutes: 13.8 s cold versus under half a second warm. The preflight sets keep-alive to 2 h.
 - A blocked prompt never reaches a model, but the gateway still logs it raw as a failure. The lab guide says so.

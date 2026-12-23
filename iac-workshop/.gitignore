@@ -10,3 +10,4 @@ results/console/
 results/doctor/
 
 switchyard/config.generated-*.yaml
+garak/config.generated-*.yaml

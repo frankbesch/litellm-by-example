@@ -104,6 +104,7 @@ make step-7b   # take it back, run them again: ALL CHECKS PASSED
 **They do not show:**
 
 - **That all sensitive data is caught.** The filters match formats. The workshop shows an IBAN typed with spaces getting through. Tool results are not filtered, so an agent can see an SSN that a tool returns.
+- **That prompt injection is stopped.** The filter matches known phrases. In an optional, experimental scan with NVIDIA garak, it blocked 0 of 25 attacks: `make garak` ([log](iac-workshop/results/2026-12-23/garak.log)).
 - **That blocked means not stored.** A prompt the filters block never reaches a model, but the gateway keeps it unmasked in its spend log and sends it to Langfuse when Langfuse is running. Anyone with the same team key can read it back from the gateway (`/spend/logs`). Use made-up data only.
 - **Every rule in the config.** `make test` has no check for phone masking, the AWS key, API key and IBAN blocks, token limits, or direct access to the docs and status servers. Workshop step 4c tests the IBAN block.
 - **That one team's machine is separate from another's.** One container holds all three teams' keys. The checks test what a key allows.

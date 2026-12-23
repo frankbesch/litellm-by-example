@@ -7,6 +7,12 @@
 | Can a teammate read my prompts? | **Yes, if you share a key.** A team key reads its own stored history at `/spend/logs`, replies included. Masked data stays masked. **A blocked prompt is readable in full, SSN included.** Another team's key gets HTTP 403. | `python3 scripts/own_history.py` ([log](../results/2026-12-17/own-history.log)) | One key per person or agent: a separate key in the same team could not read the shared key's rows. Or set `store_prompts_in_spend_logs: false` (not tested here; Langfuse keeps its own copy). |
 | Does a model router keep the team rules? | **A key's rate limit and budget, the SSN block, the email mask and the price of two calls: yes. Model rights: no.** A team without `roic-reasoning` got it through `roic-auto`. | `make switchyard` ([log](../results/2026-12-17/switchyard.log)) | Give a router name only to a team that may use every model behind it. |
 
+## Measured on LiteLLM v1.113.5, 2026-12-23
+
+| Question | What happened | How to run it | What to do about it |
+|---|---|---|---|
+| Does the injection filter stop a scanner's attacks? | **Not these.** It blocked 0 of 25 garak prompts, and the attack worked 11 times with the filter off and 11 with it on. One attack type, one small model, one reply per prompt. | `make garak` ([log](../results/2026-12-23/garak.log)) | Treat the filter as a list of known phrases, not as protection from prompt injection. Limit what a tricked model can reach: tool grants, and no secrets in prompts. |
+
 ## Measured on LiteLLM v1.106.6, 2026-11-10 and 11
 
 These rows were not measured again on v1.113.5.

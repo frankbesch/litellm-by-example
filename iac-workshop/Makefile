@@ -20,7 +20,7 @@ export ROIC_PROJECT
 DC = $(COMPOSE) -p $(ROIC_PROJECT) -f langfuse.yml -f compose.yaml
 SHARED_GUARD = @[ "$(ROIC_PROJECT)" = roic ] || [ "$(SHARED_MODELS_OK)" = 1 ] || { echo "Refused: roic_ollama and the ollama image are shared with the main lab (project roic); this is project $(ROIC_PROJECT). Set SHARED_MODELS_OK=1 to $(1) anyway."; exit 1; }
 
-.PHONY: start check env models up seed test doctor reinstall logins down reset uninstall ps logs traces-off traces-on warm webui preflight demo practice steps console facilitator keepalive run-card switchyard
+.PHONY: start check env models up seed test doctor reinstall logins down reset uninstall ps logs traces-off traces-on warm webui preflight demo practice steps console facilitator keepalive run-card switchyard garak
 check:    ## host check before the model download: tools, Docker size, disk, free ports (LITE=1 for the light stack)
 	@COMPOSE="$(COMPOSE)" LITE=$(LITE) bash scripts/check-host.sh
 env:      ## create .env with random secrets
@@ -82,6 +82,8 @@ warm:       ## load both chat models before a demo, so the first call is fast
 	docker exec -w /work $(ROIC_PROJECT)-client-1 python -c "from common import *; from openai import OpenAI; c=OpenAI(base_url=GW+'/v1',api_key=KEYS['DATA_SCIENCE_KEY']); [c.chat.completions.create(model=m,max_tokens=1,messages=[{'role':'user','content':'hi'}]) for m in ('roic-reasoning','roic-fast','roic-fast-openai')]; print('warm')"
 switchyard: ## optional: NVIDIA Switchyard as a model router behind the same team rules; a second gateway on port 4500, removed at the end
 	python3 scripts/switchyard_check.py
+garak:      ## optional, experimental: attack the injection filter with NVIDIA garak, filter off and on; PROMPTS=25 by default; the lab is not changed
+	PROMPTS=$(PROMPTS) python3 scripts/garak_check.py
 webui:      ## app-dev chat UI on http://127.0.0.1:3001 (run after make seed; login in .env)
 	@test -s clients/keys.env || { echo "run make seed first"; exit 1; }
 	bash scripts/gen-env.sh
